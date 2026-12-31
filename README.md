@@ -40,7 +40,18 @@ Erratum found during the port: the legacy "KC→MBON rewired" control only permu
 real edge set. The Rust port adds a true topology rewire (`kc_mbon_rewired`); see
 [docs/rust_port.md](docs/rust_port.md).
 
-<!-- RUST_RESULTS -->
+### Independent reproduction in Rust
+
+The Rust crate re-ran the battery on CPU: 313 runs at the reference sizes, using the same fixed
+connectome, interface and decoder ([details](docs/rust_port.md), tables in `results/rust/`).
+
+- **Every feasibility conclusion above is reproduced.** On all 31 tasks, plastic-circuit accuracy
+  is within 1.9 pp of Python (median difference 0.0 pp). Frozen and shuffled-label controls stay at
+  chance, and `linear_kc` again collapses parity-3, addition and ListOps.
+- **New true topology control:** with KC→MBON edges rewired to new MBON targets (degree-preserving),
+  every task acquired by the real circuit is still acquired (ListOps-1 94.0 ± 0.4%, add mod 8
+  99.7 ± 0.1%, 3 seeds). The specific real KC→MBON edge set is therefore not essential either.
+  The one gap is the underfit parity end: parity-5 67.6 ± 1.0% rewired vs 77.7 ± 3.9% real.
 
 ## Repository layout
 

@@ -26,8 +26,12 @@ or other baselines are not the criterion.
   (≤ 71%, underfit). Arithmetic is implemented as a lookup table and **does not generalize** to
   held-out operand combinations (15–61%).
 - Essential constraint: the KC f–I nonlinearity. The specific real ALPN→KC wiring is not essential.
-  The KC→MBON control in the Python runs was a weight shuffle; the Rust port adds a true topology
-  rewire.
+  The KC→MBON control in the Python runs was a weight shuffle. The Rust port adds a true,
+  degree-preserving topology rewire (`kc_mbon_rewired`), and every task the real circuit acquires
+  is still acquired under it. The exception is the underfit parity-5/8 end, where the real topology
+  is ahead by about 10 pp (3 seeds; [rust_port.md](rust_port.md)).
+- Rust reproduction (CPU, 313 runs): plastic-circuit accuracy is within 1.9 pp of Python on all
+  31 tasks, and every feasibility conclusion holds.
 - The local three-factor rule (no autograd) matches or beats the oracle on every task tested.
 - MNIST pairs: separable compositions reach the interface ceiling. XOR, same and sum are limited
   (76/83/38%). A plastic pass through the real MBON→KC feedback loop gives 90.0/90.1/55.3%.
