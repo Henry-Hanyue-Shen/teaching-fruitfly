@@ -21,24 +21,45 @@ controls stay at chance. Beating CNNs or other learners is *not* the criterion, 
 solves these tasks trivially. Comparisons with baselines and wiring controls are secondary
 diagnostics: they tell us which constraint decides feasibility.
 
-## What is established so far
+## Identifying numbers
+
+- **MNIST digits.** With the encoder, ALPN→KC weights and Shiu f–I response fixed, only the
+  62,261 KC→MBON weights plastic and a fixed non-trainable decoder, the real mushroom-body circuit
+  learns digit classification: validation accuracy rises from chance (8.57%) to **97.00%**
+  (gauss0 initialization); the single official test pass is **97.12%**. A local no-autograd rule
+  reaches **97.30%** validation. Frozen and shuffled-label controls stay at chance. See
+  [prior MNIST/teachability results](docs/prior_mnist_teachability.md).
+- **Clean symbolic digits.** With the same fixed connectome and declared bit-rail interface,
+  arithmetic on clean digit symbols is acquired: `(a+b) mod 10` reaches **98.7%** validation and
+  19-class `a+b` reaches **97.6%**. The full digit task battery is in
+  [docs/benchmarks.md](docs/benchmarks.md).
+
+## Identifying symbolic
 
 These are validation results from the Python reference, mean ± SD over 3 seeds, 30 epochs unless
 noted ([full report](docs/feasibility_report.md)).
 
-| finding | evidence |
-|---|---|
-| **Most logical functions of explicit symbols are acquired.** From chance to 100% on AND, OR, XOR, XNOR, parity-3/4, majority-5, 2:1 MUX, `(b0∧b1)∨(b2⊕b3)`, a random 4-input table, binary→one-of-8 decoding, 2-bit addition, comparison and equality | `results/python_reference/summary_symbolic.csv` |
-| Arithmetic tables are acquired: 3-bit+3-bit mod 8 **98.6%**, clean digits (a+b) mod 10 **98.7%**, an adapted **ListOps-style depth-1** operator task **90.4%** (96.0% at 200 epochs) | same |
-| **The boundary is parity order:** parity-5 needs a longer schedule (99.7% at 200 epochs); **parity-8 is not acquired** (≤ 71%, underfit) | `long200` rows |
-| **The essential constraint is the KC f–I nonlinearity.** With linear KCs, parity-3 falls to 73.7%, add mod 8 to 59.8% and ListOps to 61.4%. The specific real ALPN→KC wiring is *not* essential: random wiring works as well or better | `linear_kc`, `alpn_kc_rewired` |
-| **A truth table is not a rule.** On held-out patterns, Boolean functions generalize (97–100%) but arithmetic does not (15–61%): it is stored as a lookup table | `holdout25` |
-| **A local rule is enough** wherever the oracle succeeds (still a supervised error signal) | `local_rule` |
-| **Images:** separable compositions of two MNIST digits reach the interface ceiling. XOR, same/different and sum stay below it (76/83/38%). A plastic second pass through the **real MBON→KC feedback edges** lifts them to 90.0/90.1/55.3% | `results/python_reference/summary_mnist_pairs*.csv` |
+- **Most logical functions of explicit symbols are acquired.** From chance to 100% on AND, OR,
+  XOR, XNOR, parity-3/4, majority-5, 2:1 MUX, `(b0∧b1)∨(b2⊕b3)`, a random 4-input table,
+  binary→one-of-8 decoding, 2-bit addition, comparison and equality.
+- **Arithmetic and operator tables are acquired too:** 3-bit+3-bit mod 8 **98.6%**, an adapted
+  **ListOps-style depth-1** operator task **90.4%** (96.0% at 200 epochs).
+- **The boundary is parity order:** parity-5 needs a longer schedule (99.7% at 200 epochs);
+  **parity-8 is not acquired** (≤ 71%, underfit).
+- **The essential constraint is the KC f–I nonlinearity.** With linear KCs, parity-3 falls to
+  73.7%, add mod 8 to 59.8% and ListOps to 61.4%. The specific real ALPN→KC wiring is *not*
+  essential: random wiring works as well or better.
+- **A truth table is not a rule.** On held-out patterns, Boolean functions generalize (97–100%)
+  but arithmetic does not (15–61%): it is stored as a lookup table.
+- **A local rule is enough** wherever the oracle succeeds (still a supervised error signal).
+- **MNIST-digit pair compositions:** separable compositions reach the interface ceiling; XOR,
+  same/different and sum stay below it (76/83/38%). A plastic second pass through the **real
+  MBON→KC feedback edges** lifts them to 90.0/90.1/55.3%.
 
-Erratum found during the port: the legacy "KC→MBON rewired" control only permuted weights within the
-real edge set. The Rust port adds a true topology rewire (`kc_mbon_rewired`); see
-[docs/rust_port.md](docs/rust_port.md).
+Evidence tables: `results/python_reference/summary_symbolic.csv` and
+`results/python_reference/summary_mnist_pairs*.csv`. Erratum found during the port: the legacy
+"KC→MBON rewired" control only permuted weights within the real edge set. The Rust port adds a
+true topology rewire (`kc_mbon_rewired`); see [docs/rust_port.md](docs/rust_port.md).
 
 ### Independent reproduction in Rust
 
