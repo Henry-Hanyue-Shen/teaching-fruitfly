@@ -1,14 +1,14 @@
 //! Logical / symbolic task battery over 8 explicit binary variables `b0..b7` (b0 = LSB).
 //!
 //! Every task is a deterministic function of the 8-bit pattern, so it is fully specified by its
-//! truth table. Names are snake_case; `legacy` is the name used by the Python reference and in the
+//! truth table. Names are snake_case; `legacy` is the name used by the reference runs and in the
 //! original result files (both are accepted on the command line).
 
 use anyhow::{bail, Result};
 use serde::Serialize;
 
-/// Declared random truth tables (torch.Generator seed 99, `torch.randint(0, 2, (n,))`), exported
-/// from the Python reference so both implementations train on identical labels.
+/// Declared random truth tables generated with seed 99, shared with the reference runs so both
+/// train on identical labels.
 const RANDOM_TABLE_8: &str = "1110100010110111101101010000001111011010001011011111000110001110\
 101111111010100101010111100010010100010111111001111011010011001111011011011111110000010001001000\
 011101100101000100000111001011101000011000111110001001101111101100100010001001110110111110011001";

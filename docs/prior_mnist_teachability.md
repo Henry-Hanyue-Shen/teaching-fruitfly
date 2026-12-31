@@ -1,11 +1,10 @@
 # Prior rounds: MNIST encoding and teachability (summary)
 
-This file summarizes the rounds that came before the current logical/symbolic phase:
-(1) an MNIST encoding round, and (2) two "teachability" rounds. The question in every round is
-**feasibility**: can the real, fixed FlyWire v783 *Drosophila* mushroom-body (MB) circuit
-(ALPN→KC→MBON topology, Shiu et al. 2024 steady-state LIF f–I rate units) be made to carry or
-acquire a task? Accuracy relative to CNNs or other baselines is reported only as a
-diagnostic. It is never the headline.
+This file summarizes the rounds that preceded the logical/symbolic phase: an MNIST encoding round
+and two "teachability" rounds. Each round asks whether the real, fixed FlyWire v783 *Drosophila*
+mushroom-body (MB) circuit (ALPN→KC→MBON topology, Shiu et al. 2024 steady-state LIF f–I rate
+units) can carry or acquire a task. Baseline accuracies are included for context. All prior-round
+compute ran on a single NVIDIA GB10 GPU on the compute host.
 
 Conventions used below:
 - **val** = the fixed 6,000-image validation split (600/class, seed 0), drawn from the 60k
@@ -42,7 +41,7 @@ frontier-level MNIST accuracy?
 | Direct z3 → MLP-512 readout | 99.48 | not run |
 | Small CNN / + affine augmentation | 99.35 / 99.58 | not run |
 
-- The 99.33% figure that circulated is the **maximum** of the five seeds. Report 99.20 ± 0.11.
+- Over the five readout seeds the mean is 99.20 ± 0.11% (range 99.08–99.33%).
 - The test pass came in 0.24 pp below the val estimate and did not reach 99%. The direct
   baselines matched their val numbers.
 - The test run used a pre-registered 60k retrain: 27 epochs, cosine schedule, AdamW lr 2e-3,
@@ -67,7 +66,7 @@ None of these beat the frozen circuit with a linear readout.
 **Verdict.** The encoder and the trained readout do the work. A frozen connectome adds no
 measurable accuracy over direct features or rewired wiring.
 
-**Sibling routes from the same portfolio:**
+**Sibling routes:**
 - **Whole-brain LIF route.** The full 138,639-neuron FlyWire v783 Shiu-style LIF (static
   weights) was driven via R1-6 photoreceptors and read out from downstream spike counts with a
   kernel readout. It is feasible and fast, but its best full-split val (97.383%) is below a
@@ -120,7 +119,7 @@ class error through `Rᵀ` × presynaptic KC rate × local f–I derivative.
 - Plain SGD, 120 epochs: 95.73% (gauss0) and 96.28% (gauss1).
 - With local momentum + per-edge RMS ("metaplastic" Adam surrogate), 120 epochs: 97.30%.
 - An independent random feedback matrix instead of `Rᵀ` **fails** (15.60%).
-- For this single plastic layer the rule equals the gradient. It is still a supervised error,
+- For this single plastic layer the rule equals the gradient. It uses a supervised error signal,
   not a reward or dopamine signal.
 
 **Symbolic and continual follow-ups (val).**
@@ -141,8 +140,7 @@ class error through `Rᵀ` × presynaptic KC rate × local f–I derivative.
   Pearson r=0.113, permutation p≈0.25. Not significant. The learned code is categorical, not
   ordinal.
 
-**Optimization suggestions from an external LLM consult (exploratory, val-selected, not
-tested).**
+**Exploratory optimization probes (validation-selected; not part of the main results).**
 - Init logit-scale calibration `R ← R/std(zR)`: gauss0 97.22%, gauss1 97.55%.
 - Partition over live MBONs only: 96.17%, or 96.95% with calibration (vs 91.77%).
 - Label smoothing: 97.38%.
@@ -162,9 +160,8 @@ hyperparameters were fixed.
 | local metaplastic Adam, gauss0 (120 ep) | 4 | 97.271 ± 0.028 |
 | local plain SGD, gauss0 (120 ep) | 3 | 95.800 ± 0.101 |
 
-The auditor checked the arithmetic and raw rows for seeds 1–3 but did not retrain them,
-because the compute host was unreachable. Seed 0 was independently reproduced in the round-1
-audit.
+Seeds 1–3 were checked for arithmetic consistency against the logged rows but were not retrained.
+Seed 0 was independently reproduced in the round-1 audit.
 
 **Extended MB circuit (exploratory).**
 - Circuit: 5,962 cells (ALPN + KC + MBON + 2 APL + 2 DPM), one unrolled recurrent pass, and
@@ -173,7 +170,7 @@ audit.
   - Training only KC→MBON in the extended circuit: 96.97%.
   - All-plastic, rec_init=3.0, km_init=0.02: **98.667 ± 0.101** (3 seeds).
   - Shuffled labels: 15.03%.
-- Audit caveats:
+- Audit notes:
   - The gain is extra capacity. There is no parameter-matched control and no
     recurrence/MBIN ablation, and the gains were chosen after a val probe.
   - The four real-sign matrices are **sign-initialized, not sign-constrained**. Sign flips:
@@ -192,7 +189,7 @@ audit.
 - A uniform L2 anchor at λ=0.1 gives parity 95.02%, digits 87.37%. EWC beats it at every
   common λ.
 
-## 4. Honest negatives carried forward
+## 4. Negative results
 
 1. A static connectome adds no accuracy over direct features, rewired wiring or matched CNNs
    (all routes).
@@ -205,7 +202,7 @@ audit.
 6. Remaining limits: rate surrogate, MB subnetwork only, engineered encoder, supervised error,
    arbitrary fixed decoder.
 
-## 5. What carried into the current phase
+## 5. What carried into the logical/symbolic phase
 
 - **Plasticity contract.** ALPN→KC is frozen. The KC→MBON mask is fixed and only its numeric
   weights train (init = counts × 0.001375, clamp ≥ 0). μ/s are frozen from pre-training
@@ -217,37 +214,11 @@ audit.
   343–684) is reused. Its uniform-partner pair set is bit-identical to the round-1 addition
   run.
 - **Cache recipe.** The z3 → projection (seed 3000) → ALPN → KC-rate cache is rebuilt from raw
-  MNIST with the identical recipe. The shipped gauss0 checkpoint scores 96.98% val on the
+  MNIST with the identical recipe. The primary gauss0 checkpoint scores 96.98% val on the
   rebuilt cache, vs 97.00% reported (a 1-sample difference).
-- **Dual-rail symbolic interface (new in the current phase, not a prior-round artifact).**
+- **Dual-rail symbolic interface (introduced in the logical/symbolic phase).**
   It was introduced because single-image MNIST interfaces cannot express general symbolic
   inputs. Under a single-rail code the all-zeros pattern silences every KC, which caps
   AND/OR/XOR at 254/256.
 - **Controls kept as standard.** Frozen weights, label shuffle, degree-preserving rewire, and
   a single test pass only for pre-specified primaries.
-
-## 6. Legacy script map (original file names)
-
-| script(s) | produced |
-|---|---|
-| `extract_mb.py` | MB connectivity matrices (`mb_graph.npz`) from the FlyWire v783 graph file |
-| `prep_data.py`, `make_split.py` | MNIST arrays; fixed 54k/6k split (seed 0) |
-| `flylib.py` | encoders, Shiu f–I rate model, MB matrices, linear readouts |
-| `exp1.py`, `exp2.py`, `exp3_tta.py`, `diag_features.py` | Gabor/HOG/DoG screening, TTA, feature ceilings |
-| `exp_scatter*.py`, `exp_combine.py`, `exp_multiproj*.py`, `exp_mlp_readout.py` | scattering features, K-multiproj sweep, MLP readout, seed variance |
-| `train_fly.py`, `train_fly2.py` | KC→MBON / PN→KC / per-KC-bias trained-synapse variants |
-| `baselines.py` | pixel-linear, MLP, small-CNN (± aug) baselines |
-| `controls.py` | rewire / random-placement / PN-direct / Gaussian-dense controls |
-| `final_eval.py` | pre-registered 60k retrain + single official test (98.96%) |
-| `prep_inputs.py` | cached z3 → ALPN → KC rate tensor for teachability |
-| `teach.py`, `run_controls.sh` | round-1 digit teachability, controls, local rules, consult-suggested tests |
-| `analyze.py`, `ensemble_eval.py`, `rsa_numberline.py`, `probe_seq.py` | lesions, external probe, ensemble, RSA, sequential probes |
-| `teach_parity.py`, `run_parity.sh`, `run_ewc.sh` | parity, rehearsal, EWC/L2 retention |
-| `prep_pairs.py`, `teach_addition.py`, `run_addition*.sh` | split-half pair interface, mod-10 addition |
-| `test_eval_once.py` | single teachability test pass (97.12%) |
-| `run_seeds_round2.sh`, `summarize_seeds.py` | round-2 minibatch-seed robustness |
-| `teach_extended.py`, `probe_ext.py`, `run_extended.sh`, `run_ext_seeds.sh` | extended 5,962-cell circuit |
-| `assess_fullbrain.py` | full-FlyWire size/FLOP feasibility counts |
-
-All prior-round compute ran on a single NVIDIA GB10 GPU on the compute host, inside a
-PyTorch container.

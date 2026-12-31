@@ -1,156 +1,189 @@
 # teaching-fruitfly
 
-Can a fruit fly (digital) be trained to perform cognitive tasks, such as recognizing numbers or
-symbolic reasoning? And can that teach us how to build a recursive, self-improving, adaptive learning
-framework that might eventually apply to humans?
+A digital *Drosophila* mushroom body with the real FlyWire v783 wiring. The circuit topology and
+the readout are fixed; learning changes only the 62,261 KC→MBON synaptic weights. The circuit
+acquires logical, symbolic and digit tasks from a declared interface.
 
-## The question: feasibility, not gain
+This repository is a Rust crate (`teaching-fruitfly`, binary `fruitfly`) that implements the
+fixed-connectome rate model, the task battery, training with an analytic-gradient AdamW oracle or a
+local three-factor rule, the wiring controls and the evaluation pipeline on CPU.
 
-We take the **real, fixed wiring** of the *Drosophila* mushroom body from the FlyWire v783 connectome:
-685 antennal-lobe projection neurons (ALPN) → 5,177 Kenyon cells (KC) → 96 mushroom-body output
-neurons (MBON). Units follow the Shiu et al. (2024) LIF rate model. We ask whether this circuit can
-**acquire** logical and symbolic tasks when
+## Circuit and training setup
 
-- the topology is frozen (ALPN→KC weights frozen; KC→MBON edge set fixed),
-- the input interface and the decoder are declared in advance and **never trained**, and
-- **only the 62,261 KC→MBON synaptic weights** change (non-negative), using a backprop oracle or a
-  local three-factor rule.
-
-Success means the circuit goes from chance to solving the task while frozen and shuffled-label
-controls stay at chance. Beating CNNs or other learners is *not* the criterion, because any MLP
-solves these tasks trivially. Comparisons with baselines and wiring controls are secondary
-diagnostics: they tell us which constraint decides feasibility.
+- **Circuit:** 685 antennal-lobe projection neurons (ALPN) → 5,177 Kenyon cells (KC) → 96
+  mushroom-body output neurons (MBON), the FlyWire v783 mushroom body. ALPN→KC is the real signed
+  synapse-count matrix (27,848 edges, gain 0.15), frozen. Unit rates follow the steady-state Shiu
+  et al. (2024) LIF f–I curve.
+- **Plasticity:** the KC→MBON edge set is the real 62,261-synapse set and stays fixed. Only the
+  non-negative weights on those edges change, initialised at the real synapse count × 0.001375.
+  ALPN→KC, the KC f–I curve and the MBON standardisation are frozen.
+- **Decoder:** a fixed Gaussian 96→C readout, calibrated once on initial MBON rates and never
+  trained.
+- **Symbolic interface:** 8 explicit binary inputs → 16 rails (bit=1 and bit=0 for each bit),
+  assigned as whole ALPN cell types. Active rails are driven at 0.9 and inactive rails at 0.1, plus
+  N(0, 0.15) input noise per ALPN. A run uses 51,200 noisy training and 10,240 validation samples,
+  batch 512 and 30 epochs, with AdamW (lr 1e-3, wd 1e-4, cosine schedule) unless stated otherwise.
 
 ## Identifying numbers
 
-- **MNIST digits.** With the encoder, ALPN→KC weights and Shiu f–I response fixed, only the
-  62,261 KC→MBON weights plastic and a fixed non-trainable decoder, the real mushroom-body circuit
-  learns digit classification: validation accuracy rises from chance (8.57%) to **97.00%**
-  (gauss0 initialization); the single official test pass is **97.12%**. A local no-autograd rule
-  reaches **97.30%** validation. Frozen and shuffled-label controls stay at chance. See
-  [prior MNIST/teachability results](docs/prior_mnist_teachability.md).
-- **Clean symbolic digits.** With the same fixed connectome and declared bit-rail interface,
-  arithmetic on clean digit symbols is acquired: `(a+b) mod 10` reaches **98.7%** validation and
-  19-class `a+b` reaches **97.6%**. The full digit task battery is in
-  [docs/benchmarks.md](docs/benchmarks.md).
+Validation accuracy (%) on the 6,000-image MNIST validation split, best epoch, unless noted. These
+are results from the completed GPU reference rounds; curated tables are in
+[results/reference/](results/reference/).
+
+- **MNIST digits.** A fixed wavelet-scattering input interface drives the frozen ALPN→KC pathway
+  and Shiu f–I response; the decoder is a fixed Gaussian readout. Changing only the 62,261
+  KC→MBON weights raises validation accuracy from 8.57% at initialisation to **97.00%** (gauss0
+  decoder), and the single official test pass is **97.12%** (9,712/10,000). The local three-factor
+  rule reaches **97.30%** validation. Over four seeds, AdamW with gauss0 averages
+  96.996 ± 0.034%. Frozen and shuffled-label controls stay at baseline. See
+  [prior MNIST and teachability results](docs/prior_mnist_teachability.md).
+- **Clean symbolic digits.** With the symbolic interface on the same fixed connectome,
+  `(a+b) mod 10` reaches **98.71 ± 0.24%** validation and 19-class `a+b` reaches
+  **97.63 ± 1.09%** (mean ± SD, 3 seeds).
 
 ## Identifying symbolic
 
-These are validation results from the Python reference, mean ± SD over 3 seeds, 30 epochs unless
-noted ([full report](docs/feasibility_report.md)).
+Validation accuracy (%), mean ± SD over 3 seeds and 30 epochs unless noted. These are the completed
+GPU reference runs ([full report](docs/feasibility_report.md), tables in
+[results/reference/](results/reference/)); the CPU Rust reproduction is described below.
 
-- **Most logical functions of explicit symbols are acquired.** From chance to 100% on AND, OR,
-  XOR, XNOR, parity-3/4, majority-5, 2:1 MUX, `(b0∧b1)∨(b2⊕b3)`, a random 4-input table,
-  binary→one-of-8 decoding, 2-bit addition, comparison and equality.
-- **Arithmetic and operator tables are acquired too:** 3-bit+3-bit mod 8 **98.6%**, an adapted
-  **ListOps-style depth-1** operator task **90.4%** (96.0% at 200 epochs).
-- **The boundary is parity order:** parity-5 needs a longer schedule (99.7% at 200 epochs);
-  **parity-8 is not acquired** (≤ 71%, underfit).
-- **The essential constraint is the KC f–I nonlinearity.** With linear KCs, parity-3 falls to
-  73.7%, add mod 8 to 59.8% and ListOps to 61.4%. The specific real ALPN→KC wiring is *not*
-  essential: random wiring works as well or better.
-- **A truth table is not a rule.** On held-out patterns, Boolean functions generalize (97–100%)
-  but arithmetic does not (15–61%): it is stored as a lookup table.
-- **A local rule is enough** wherever the oracle succeeds (still a supervised error signal).
-- **MNIST-digit pair compositions:** separable compositions reach the interface ceiling; XOR,
-  same/different and sum stay below it (76/83/38%). A plastic second pass through the **real
-  MBON→KC feedback edges** lifts them to 90.0/90.1/55.3%.
+- **Logical functions of explicit symbols are acquired.** From initialisation to about 100% on
+  AND, OR, XOR, XNOR, parity-3, majority-5, 2:1 MUX, the composed formula
+  `(b0∧b1)∨(b2⊕b3)`, a random 4-input truth table and binary→one-of-8 decoding. Parity-4 reaches
+  99.71 ± 0.07%, 2-bit+2-bit addition 100%, comparison 99.99 ± 0.01% and equality 100%.
+- **Arithmetic and operator tables are acquired.** 3-bit+3-bit mod 8 reaches **98.57 ± 0.64%**.
+  An adapted **ListOps-style depth-1** task (MAX, MIN, SUM mod 8 or ABSDIFF selected by a 2-bit
+  operator token, applied to two 3-bit operands) reaches **90.37 ± 2.82%**, rising to
+  **96.02 ± 1.33%** at 200 epochs. A random 8-input truth table reaches 89.83 ± 0.43%, and
+  98.76 ± 0.24% at 200 epochs.
+- **The boundary is parity order.** Parity-4 reaches 99.71 ± 0.07%. Parity-5 reaches
+  79.59 ± 3.38% at 30 epochs and 99.68 ± 0.12% at 200. **Parity-8 is not acquired**: 58.45 ± 2.10%
+  at 30 epochs and 70.96 ± 1.37% at 200, with training accuracy around 75%, so the failure is
+  underfitting.
+- **The KC f–I nonlinearity is the essential constraint.** A linear KC response leaves XOR at 100%
+  but reduces parity-3 to 73.71 ± 5.75%, parity-5 to 50.49 ± 0.32%, add mod 8 to 59.78 ± 0.22% and
+  ListOps-1 to 61.40 ± 0.83%. The real ALPN→KC wiring is not required: degree-preserving rewiring
+  gives 99.94 ± 0.04% on add mod 8 and 98.45 ± 0.31% on ListOps-1.
+- **Arithmetic is learned as a lookup table, not a rule.** With 25% of input patterns held out,
+  Boolean functions generalise (XOR 100%, parity-3 99.98 ± 0.02%, equality 97.02 ± 1.49%) while
+  arithmetic does not: add mod 8 61.09 ± 3.52%, ListOps-1 37.01 ± 4.20%, clean-digit
+  `(a+b) mod 10` 15.40 ± 3.96% and 19-class `a+b` 10.15 ± 1.24%.
+- **A local rule is sufficient.** The local three-factor rule (presynaptic KC rate × local f–I
+  derivative × class-error broadcast through the frozen decoder, with per-synapse metaplastic
+  normalisation) matches or exceeds AdamW on every task tested: parity-5 90.08 ± 0.94% vs
+  79.59 ± 3.38%, ListOps-1 92.12 ± 2.87% vs 90.37 ± 2.82%, clean-digit `(a+b) mod 10`
+  98.99 ± 0.23% vs 98.71 ± 0.24%. The error signal is supervised.
+- **MNIST-digit pairs.** With two digit images presented together, separable compositions reach
+  the interface ceiling: AND of the two parities 94.59 ± 0.28%, OR 94.60 ± 0.26%, both digits <5
+  93.95 ± 0.33%, a>b 89.53 ± 0.33%. Non-separable compositions stay below it: XOR of parities
+  76.48 ± 1.22%, same/different 83.44 ± 0.42%, sum mod 10 37.74 ± 2.43% (60 epochs). A second,
+  plastic pass through the real MBON→KC feedback edges lifts these to **90.04 ± 0.58%**,
+  **90.10 ± 0.30%** and **55.25 ± 1.95%**.
 
-Evidence tables: `results/python_reference/summary_symbolic.csv` and
-`results/python_reference/summary_mnist_pairs*.csv`. Erratum found during the port: the legacy
-"KC→MBON rewired" control only permuted weights within the real edge set. The Rust port adds a
-true topology rewire (`kc_mbon_rewired`); see [docs/rust_port.md](docs/rust_port.md).
+### Rust reproduction (CPU)
 
-### Independent reproduction in Rust
+The Rust crate re-ran the symbolic battery at the reference sizes on CPU: 313 runs over 31 tasks
+and the control conditions, with the same fixed connectome, interfaces and decoder. Tables are in
+[results/rust/](results/rust/), details in
+[docs/rust_implementation.md](docs/rust_implementation.md).
 
-The Rust crate re-ran the battery on CPU: 313 runs at the reference sizes, using the same fixed
-connectome, interface and decoder ([details](docs/rust_port.md), tables in `results/rust/`).
+- **Reproduction.** On all 31 plastic-condition tasks the Rust accuracy is within 1.87 percentage
+  points of the reference runs (median |Δ| 0.00 pp): parity-5 77.72 ± 3.89%, add mod 8
+  97.99 ± 0.33%, ListOps-1 90.16 ± 0.94%, random table-8 88.15 ± 2.07%, clean-digit
+  `(a+b) mod 10` 98.15% and `a+b` 98.91% (the last two with 1 seed). Over all 169 shared
+  (condition, task) groups the median |Δ| is 0.27 pp and 139/169 are within 2 pp. Frozen and
+  shuffled-label controls remain at baseline; the linear-KC ablation again reduces parity-3 to
+  82.33%, add mod 8 to 56.36% and ListOps-1 to 61.78% (1 seed each).
+- **True KC→MBON topology control.** Rewiring each KC's outputs to new MBON targets, preserving
+  every KC's out-degree and synapse counts, leaves acquisition intact: 100% on XOR, parity-3,
+  majority-5 and AND; add mod 8 99.65 ± 0.13% and ListOps-1 93.95 ± 0.38% (3 seeds). At the
+  underfit parity end it is lower: parity-5 67.55 ± 0.99% vs 77.72 ± 3.89% with the real topology;
+  parity-8 50.89 ± 0.18% vs 59.68 ± 3.35%. The reference "KC→MBON rewired" control only permuted
+  weights within each KC's real targets; the Rust crate keeps that as `kc_mbon_shuffle_weights` and
+  adds the topology rewire `kc_mbon_rewired` used here.
 
-- **Every feasibility conclusion above is reproduced.** On all 31 tasks, plastic-circuit accuracy
-  is within 1.9 pp of Python (median difference 0.0 pp). Frozen and shuffled-label controls stay at
-  chance, and `linear_kc` again collapses parity-3, addition and ListOps.
-- **New true topology control:** with KC→MBON edges rewired to new MBON targets (degree-preserving),
-  every task acquired by the real circuit is still acquired (ListOps-1 94.0 ± 0.4%, add mod 8
-  99.7 ± 0.1%, 3 seeds). The specific real KC→MBON edge set is therefore not essential either.
-  The one gap is the underfit parity end: parity-5 67.6 ± 1.0% rewired vs 77.7 ± 3.9% real.
+## Rust implementation and quickstart
 
-## Repository layout
-
-| path | content |
-|---|---|
-| `src/` | Rust implementation (crate `teaching-fruitfly`, binary `fruitfly`): `flywire.rs` connectome + wiring controls, `interface.rs` dual-rail symbolic interface, `tasks.rs` task battery, `dataset.rs` noisy datasets + frozen KC code, `model.rs` LIF rate model / plastic KC→MBON / fixed decoder, `train.rs` oracle + local rule, `bench.rs` conditions and suites, `metrics.rs` records and tables |
-| `tests/` | parity against the Python reference (`python_parity.rs` + fixture) and end-to-end smoke training |
-| `data/flywire_mb_v783/` | compact FlyWire v783 MB export (1.3 MB, CC BY 4.0), see [data/README.md](data/README.md) |
-| `docs/` | [feasibility report](docs/feasibility_report.md), [status](docs/status.md), [benchmarks](docs/benchmarks.md), [methods and limitations](docs/methods_and_limitations.md), [Rust port](docs/rust_port.md), [prior MNIST/teachability rounds](docs/prior_mnist_teachability.md), [conventions](docs/conventions.md) |
-| `results/python_reference/` | curated tables and figures from the completed Python runs |
-| `results/rust/` | measured Rust runs (summaries, compact run tables, comparison with Python) |
-| `python/` | the Python reference that produced the reported results (legacy), archival prior-round scripts, export/curation tools |
-
-## Quickstart
+The crate covers connectome loading, the declared symbolic interfaces, the 31-task battery, the
+LIF rate model, the plastic KC→MBON layer with an analytic gradient, the AdamW oracle and the local
+three-factor rule, every control condition, evaluation and JSONL/CSV logging.
 
 ```bash
 cargo build --release
-cargo test --release                                   # unit + Python-parity + smoke tests (about 1 s after build)
-cargo run --release -- inspect                         # connectome, interface and initial-circuit statistics
-cargo run --release -- tasks                           # task battery, conditions, suites
+cargo test --release                 # 10 unit, 4 reference-parity, 3 smoke tests
+cargo run --release -- inspect       # connectome, interface and initial-circuit statistics
+cargo run --release -- tasks         # task battery, conditions, suites
 cargo run --release -- train --tasks xor2,parity3 --epochs 5 --verbose
-cargo run --release -- train --tasks parity3 --kc-response linear      # the essential-constraint ablation
-cargo run --release -- bench --suite smoke --out-dir work/smoke         # 4 runs, about 1 s
-cargo run --release -- bench --suite core --out-dir work/core           # full battery, 3 seeds (CPU: about 30–60 min)
+cargo run --release -- train --tasks parity3 --kc-response linear    # KC-ablation example
+cargo run --release -- bench --suite smoke --out-dir work/smoke      # 4 runs, about 1 s
+cargo run --release -- bench --suite core --out-dir work/core        # full battery, 3 seeds, 30–60 min CPU
 cargo run --release -- bench --conditions plastic,kc_mbon_rewired --tasks listops1,parity5 --seeds 0,1,2
 ```
 
 Every bench writes `runs.jsonl` (one record per run, with epoch and step traces) and `summary.csv`.
-Use `--threads N` on shared machines. The defaults reproduce the reference sizes: 51,200 train and
-10,240 validation samples, batch 512, 30 epochs, AdamW lr 1e-3, wd 1e-4, cosine schedule.
+Use `--threads N` on shared machines. Defaults: 51,200 training and 10,240 validation samples,
+batch 512, 30 epochs, AdamW lr 1e-3, wd 1e-4, cosine schedule.
 
-## Implementations
+### Repository layout
 
-- **Rust (maintained):** the complete symbolic-battery pipeline, written natively in Rust and
-  running on the CPU. It covers connectome loading, the declared interface, the KC code, the plastic
-  KC→MBON layer with an analytic gradient, the AdamW oracle and the local three-factor rule, every
-  control condition, evaluation and logging. A parity test checks it against the Python reference:
-  identical connectome, rails and labels, and matching forward pass, gradient and optimiser steps.
-- **Python (`python/reference`, legacy):** produced every number in the report, on GPUs. It is the
-  only implementation of the MNIST image-pair battery and the recurrent MBON→KC loop, which are not
-  yet ported.
+| path | content |
+|---|---|
+| `src/` | Rust crate `teaching-fruitfly`, binary `fruitfly`: `flywire.rs` connectome and wiring controls, `interface.rs` symbolic interfaces, `tasks.rs` task battery, `dataset.rs` noisy datasets and frozen KC code, `model.rs` LIF rate model / plastic KC→MBON / fixed decoder, `train.rs` oracle and local rule, `bench.rs` conditions and suites, `metrics.rs` records and tables |
+| `tests/` | parity against the reference fixture (`reference_parity.rs` + fixture) and end-to-end smoke training |
+| `data/flywire_mb_v783/` | compact FlyWire v783 MB export (about 1.3 MB, CC BY 4.0), see [data/README.md](data/README.md) |
+| `docs/` | [feasibility report](docs/feasibility_report.md), [Rust implementation](docs/rust_implementation.md), [benchmarks](docs/benchmarks.md), [methods and limitations](docs/methods_and_limitations.md), [prior MNIST and teachability](docs/prior_mnist_teachability.md), [conventions](docs/conventions.md), [status](docs/status.md) |
+| `results/reference/` | curated tables and figures from the completed GPU reference runs |
+| `results/rust/` | measured Rust runs on CPU: summaries, run tables, learning curves, comparison with the reference |
+
+## Limitations and scope
+
+- Rate surrogate, not spiking. Only the mushroom-body subnetwork is modelled (685 ALPN, 5,177 KC,
+  96 MBON), with no DAN/APL dynamics and no KC→KC edges.
+- The error signal is supervised: a backprop oracle or the local three-factor rule. Reward-only
+  plasticity was not tested.
+- The symbolic interface is engineered: a fixed assignment of real ALPN cell types to bit rails
+  (seed 11). It is not an odour code, and other assignment seeds have not been run.
+- Results are validation-only. Best-epoch selection on validation is mildly optimistic; final-epoch
+  values are within about 0.3 pp in nearly all rows. Most configurations use 3 seeds; some Rust
+  controls and the Rust digits suite use 1 seed.
+- The arithmetic tasks behave as lookup tables and do not generalise to held-out operand
+  combinations.
+- The MNIST image-pair loop is from the reference GPU study, not the Rust crate. A plastic
+  MBON→KC loop lifts XOR of parities from 76.48% to 90.04% and sum mod 10 from 37.74% to 55.25%.
+  A parameter-matched non-recurrent control was not run, and a rewired loop gives the same 90.02%;
+  the result supports a benefit of a plastic recurrent second pass, not a specific role of the real
+  loop wiring.
+- The Rust crate and the reference runs use different random streams. Agreement between them is
+  statistical, not bitwise. Each implementation is seed-for-seed deterministic, and Rust results do
+  not depend on the thread count.
 
 ## Data and attribution
 
-- **FlyWire v783 connectome** (CC BY 4.0): Dorkenwald et al., *Nature* 634, 124–138 (2024); Schlegel
-  et al., *Nature* 634, 139–152 (2024); FlyWire Consortium.
-- **LIF model constants and the neurotransmitter-signed graph:** Shiu et al., *Nature* 634, 210–219
-  (2024).
-- **MNIST** (prior rounds and image-pair battery only): LeCun, Bottou, Bengio and Haffner (1998). It
-  is not redistributed here.
-
-## Reproducibility limits
-
-- Validation-only results; best-epoch selection is mildly optimistic (final epochs are within about
-  0.3 pp).
-- Rust and Python use different random streams. Agreement between them is statistical, not bitwise.
-  Each implementation is seed-for-seed deterministic, and Rust results do not depend on the thread
-  count.
-- This is a rate surrogate, not a spiking simulation. Only the MB subnetwork is modelled, with no
-  DAN/APL dynamics, and the error signal is supervised.
-- The symbolic interface is engineered: one declared assignment of real ALPN cell types to bit rails.
+- **FlyWire v783 connectome** (CC BY 4.0): Dorkenwald et al., *Nature* 634, 124–138 (2024);
+  Schlegel et al., *Nature* 634, 139–152 (2024); FlyWire Consortium.
+- **LIF model constants and the neurotransmitter-signed graph:** Shiu et al., *Nature* 634,
+  210–219 (2024).
+- **MNIST** (prior rounds and image-pair battery): LeCun, Bottou, Bengio and Haffner (1998). It is
+  not redistributed here.
+- The original GPU reference implementation is not part of this repository. Its curated results
+  are kept under [results/reference/](results/reference/).
 
 ## Roadmap
 
 1. **Memory and recurrence for sequence tasks:** present tokens one at a time through the dual-rail
    code, carry state through the real MBON→KC loop, and target nested ListOps (depth 2+) and SCAN.
-   Port the loop model to Rust first.
+   Add the recurrent model to the Rust crate.
 2. **Loop attribution:** a parameter-matched non-recurrent control, a true topology rewire of the
    loop, T = 1 versus T = 3, and a local (eligibility-trace) rule for the loop.
 3. **Reward-only plasticity:** a scalar reward × eligibility trace (a DAN-like signal) on XOR,
    parity-3 and addition.
 4. **Robustness:** more interface assignment seeds (`--rail-seed`), glomerulus-grouped rails, and a
    sweep over noise σ.
-5. **Rule generalization:** structured codes (thermometer and number-line) and curricula, to test
-   whether arithmetic *rules* rather than lookup become feasible.
+5. **Rule generalisation:** structured codes (thermometer and number-line) and curricula, to test
+   whether arithmetic rules rather than lookup tables become feasible.
 
 ## Status and license
 
-The logical/symbolic phase is complete. The Rust port covers the symbolic battery; see
+The logical/symbolic feasibility phase is complete. The Rust crate covers the symbolic battery; see
 [docs/status.md](docs/status.md). The code license has not been chosen yet. The data in
 `data/flywire_mb_v783/` remains under its original CC BY 4.0 terms.

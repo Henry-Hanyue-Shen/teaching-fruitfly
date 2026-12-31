@@ -1,6 +1,6 @@
 # Methods and limitations
 
-## Circuit (identical in the Python reference and the Rust crate)
+## Circuit
 
 ```
 ALPN drive x ∈ [0,1]^685
@@ -29,22 +29,21 @@ ALPN drive x ∈ [0,1]^685
   β = 0.9/0.999, ε = 1e-8) with a per-step cosine schedule, batch 512, 30 epochs (200 epochs and
   lr 3e-3 for `long200`). With one plastic layer the gradient has a closed form:
   `∂L/∂M[m,k] = Σ_b (Σ_c (p_bc − y_bc)·R[m,c]) / s_m · f′(g_bm) · h_bk / B`. The Rust crate computes it
-  directly, without autograd. A finite-difference unit test checks it, and the parity test compares
-  it against torch autograd.
+  directly, using an analytic gradient. A finite-difference unit test checks it, and the parity test
+  compares it against the reference gradient.
 - **Local three-factor rule (`local`):** `ΔM ∝ h_k (presynaptic KC rate) × f′(g_m) (local
   postsynaptic derivative) × e_m (class error broadcast through the frozen decoder)`. A per-synapse
-  momentum + RMS normaliser is applied, with constant lr and no weight decay. *Honest note:* with one
+  momentum + RMS normaliser is applied, with constant lr and no weight decay. With one
   plastic layer, this update direction is the gradient. It differs from the oracle only in the
-  optimiser (no cosine, no decay) and in the f′ floor convention. It is "local" because every factor
-  is available at the synapse. It is still a **supervised** error signal, not an identified dopamine
-  circuit.
+  optimiser (no cosine, no decay) and in the f′ floor convention. It is local because every factor
+  is available at the synapse; its error signal is supervised, not an identified dopamine circuit.
 
 ## Interface S: symbolic glomerular dual-rail code
 
 - The 182 real ALPN cell types (for example `DA1_lPN`) are placed in a declared shuffled order
-  (numpy `default_rng(11)`, exported as `data/flywire_mb_v783/alpn_type_order_seed11.csv`). Each type
-  is then assigned *whole* to the rail with the fewest ALPNs so far. With 16 rails (8 bits × {bit=1,
-  bit=0}) this gives about 43 ALPNs per rail.
+  (seed 11; `data/flywire_mb_v783/alpn_type_order_seed11.csv`). Each type is then assigned *whole*
+  to the rail with the fewest ALPNs so far. With 16 rails (8 bits × {bit=1, bit=0}) this gives about
+  43 ALPNs per rail.
 - Drive: 0.9 on the active rail, 0.1 on the inactive rail, plus N(0, 0.15) noise, clamped to [0, 1].
   Every pattern has the same total drive, and about 24% of KCs are active.
 - **Why dual-rail:** with the single-rail code, the all-zeros pattern silences every KC. The bias-free
@@ -63,28 +62,30 @@ ALPN drive x ∈ [0,1]^685
 | `linear_kc` | KC rate = 5·max(0, g) | whether the KC threshold nonlinearity is essential (it is) |
 | `alpn_kc_rewired` | each KC keeps its in-degree and weights; presynaptic ALPNs redrawn | whether the real glomerulus→KC structure matters |
 | `kc_mbon_shuffle_weights` | counts permuted **within each KC's real targets** (legacy "kcmbon_rewire") | initial weight assignment only; topology unchanged |
-| `kc_mbon_rewired` | each KC keeps its out-degree and counts; targets redrawn from all 96 MBONs (**new in the Rust port**) | whether the real KC→MBON topology matters |
+| `kc_mbon_rewired` | each KC keeps its out-degree and counts; targets redrawn from all 96 MBONs (**true topology rewire**) | whether the real KC→MBON topology matters |
 | `holdout25` | 25% of *patterns* never seen in training | rule generalisation versus lookup |
 | `kc_subset1000` | only 1,000 random KCs keep their activity (weights not rescaled) | KC population size (a lesion, not a smaller circuit) |
 
-**Erratum.** The Python control reported as "KC→MBON rewired" is the weight shuffle, which leaves the
-topology unchanged. The "rewired MBON→KC loop" in the image-pair loop study uses the same function.
-Details are in [feasibility_report.md](feasibility_report.md#erratum-found-while-porting-2026-12-30).
+**Erratum.** The reference control reported as "KC→MBON rewired" is the weight shuffle, which leaves
+the topology unchanged. The "rewired MBON→KC loop" in the image-pair loop study uses the same
+operation. Details are in
+[feasibility_report.md](feasibility_report.md#erratum-found-while-porting-2026-12-30).
 
-## Rust port versus Python reference: what is and is not identical
+## Rust crate versus reference runs: what is and is not identical
 
 | item | status |
 |---|---|
-| connectome matrices | **bit-identical** (CSV export versus npz, checked in torch) |
+| connectome matrices | **bit-identical** to the matrices used by the reference runs (CSV export versus reference npz) |
 | rail assignment, task labels, rand tables | **identical** (parity test) |
 | forward pass, standardisation, calibration, loss, gradient, 3 AdamW and 3 local steps | **match to float32 tolerance** on a 16-pattern fixture (parity test) |
-| random streams (noise, minibatch order, decoder draw, control permutations) | **different** (ChaCha8 versus torch/numpy); runs are seed-for-seed reproducible *within* each implementation but not across them |
-| cosine schedule | closed form (Rust) versus torch's recursive form; equal to about 1e-7 |
-| hardware | Rust runs on the CPU (rayon, f32); the Python reference ran on CUDA GPUs |
-| MNIST pairs and the recurrent MBON→KC / MBON→MBON loop | **Python only** (not ported) |
+| random streams (noise, minibatch order, decoder draw, control permutations) | **different** (ChaCha8 in the Rust crate; the reference stream is not reproduced); runs are seed-for-seed reproducible *within* each implementation but not across them |
+| cosine schedule | closed form (Rust) versus the reference recursive form; equal to about 1e-7 |
+| hardware | Rust runs on the CPU (rayon, f32); the reference runs used CUDA GPUs |
+| MNIST pairs and the recurrent MBON→KC / MBON→MBON loop | **outside the Rust crate** (curated results in `results/reference/`) |
 
-So Rust-versus-Python agreement on the full battery is *statistical*: the same means within
-seed-to-seed spread. It is not bitwise. Measured comparisons are in [rust_port.md](rust_port.md).
+So Rust-versus-reference agreement on the full battery is *statistical*: the same means within
+seed-to-seed spread, not bitwise. Measured comparisons are in
+[rust_implementation.md](rust_implementation.md).
 
 ## Limitations
 
@@ -97,5 +98,5 @@ seed-to-seed spread. It is not bitwise. Measured comparisons are in [rust_port.m
   are within about 0.3 pp in nearly every row. Most configurations have 3 seeds; some controls have 1.
 - Implementing a truth table is not the same as acquiring a rule. Held-out-pattern generalisation fails
   for the arithmetic tables.
-- The image-pair loop results are exploratory: declared after a smoke test, with no parameter-matched
-  control and no true topology rewire.
+- The image-pair loop results have no parameter-matched non-recurrent control and no true topology
+  rewire.

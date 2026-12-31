@@ -1,7 +1,7 @@
 //! Symbolic glomerular interface: 8 binary variables carried by disjoint sets of real ALPN cell types.
 //!
-//! Declared before any training (identical to the Python reference):
-//! * the ALPN cell types are put in a declared shuffled order (seed 11, exported from numpy),
+//! Declared before any training (identical to the reference runs):
+//! * the ALPN cell types are put in a declared shuffled order (seed 11, exported from the reference runs),
 //! * each type, in that order, is assigned *whole* to the rail with the fewest ALPNs so far,
 //! * dual-rail code (primary): rail `2k` means "bit k = 1", rail `2k+1` means "bit k = 0";
 //!   single-rail code (documented failure mode): one rail per bit,
@@ -31,7 +31,7 @@ pub enum RailCode {
 /// Which order of ALPN cell types to use for the greedy rail assignment.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub enum TypeOrder {
-    /// The declared seed-11 order used by every reported experiment (numpy PCG64, exported).
+    /// The declared seed-11 order used by every reported experiment (exported from the reference runs).
     DeclaredSeed11,
     /// A Rust-native shuffle (ChaCha8) of the sorted cell-type ids, for assignment-robustness runs.
     Shuffled(u64),

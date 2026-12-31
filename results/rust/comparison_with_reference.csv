@@ -1,4 +1,4 @@
-condition,task,python_best_mean_pct,python_best_sd_pct,python_n_seeds,rust_best_mean_pct,rust_best_sd_pct,rust_n_seeds,rust_minus_python_pp
+condition,task,reference_best_mean_pct,reference_best_sd_pct,reference_n_seeds,rust_best_mean_pct,rust_best_sd_pct,rust_n_seeds,rust_minus_reference_pp
 alpn_kc_rewired,add3x3_mod8,99.94,0.04,3,99.86,0.00,1,-0.08
 alpn_kc_rewired,and2,100.00,0.00,3,100.00,0.00,1,+0.00
 alpn_kc_rewired,copy_b0,100.00,0.00,3,100.00,0.00,1,+0.00

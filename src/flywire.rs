@@ -2,7 +2,7 @@
 //!
 //! The committed export (`data/flywire_mb_v783/`) holds aggregated, signed synapse counts between
 //! the three cell classes used by the model (ALPN, KC, MBON). Indices are 0-based *within* a class
-//! and match the column/row order of the Python reference matrices exactly (verified bit-for-bit).
+//! and match the column/row order of the reference matrices exactly (verified bit-for-bit).
 
 use anyhow::{bail, Context, Result};
 use rand::seq::SliceRandom;
@@ -76,7 +76,7 @@ pub struct Connectome {
     pub alpn_cell_type: Vec<u32>,
     /// Cell-type id -> name (e.g. `DA1_lPN`).
     pub cell_type_names: BTreeMap<u32, String>,
-    /// Declared seed-11 shuffled order of ALPN cell types (from the Python reference; numpy PCG64).
+    /// Declared seed-11 shuffled order of ALPN cell types (exported from the reference runs).
     pub alpn_type_order_seed11: Vec<u32>,
     pub source: String,
 }
@@ -229,7 +229,7 @@ impl Connectome {
     }
 }
 
-/// Legacy control `rewire_kc_mbon` of the Python reference, reproduced faithfully.
+/// Legacy control `rewire_kc_mbon` of the reference implementation, reproduced faithfully.
 ///
 /// For each presynaptic cell, its synapse counts are permuted **among its existing real targets**.
 /// The topology (edge set) is unchanged; only weights move. Despite its legacy name this is a

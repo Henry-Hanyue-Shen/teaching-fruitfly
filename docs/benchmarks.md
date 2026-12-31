@@ -4,11 +4,11 @@ All tasks in this battery are **deterministic functions of 8 explicitly presente
 `b0..b7`, where `b0` is the least significant bit. They are delivered through the declared symbolic
 dual-rail glomerular interface (see [methods_and_limitations.md](methods_and_limitations.md)). A task
 is defined entirely by its truth table, and `src/tasks.rs` is the authoritative definition. The parity
-test (`tests/python_parity.rs`) checks every label against the Python reference on all 256 patterns.
+test (`tests/reference_parity.rs`) checks every label against the reference fixture on all 256
+patterns.
 
-**Success criterion:** *acquisition*. Validation accuracy has to rise from the declared initialization
-far above the frozen and shuffled-label controls. Being better than some other model is not the
-criterion.
+**Success criterion:** *acquisition*. Validation accuracy rises from the declared initialization far
+above the frozen and shuffled-label controls.
 
 **Data per run:** 51,200 noisy training samples and 10,240 independent noisy validation samples. Every
 pattern in the task's pattern set appears equally often. Input noise is N(0, 0.15) per ALPN per sample.
@@ -16,8 +16,8 @@ All reported numbers are validation accuracy, and both the best and the final ep
 
 ## Task battery
 
-Canonical names are snake_case. The legacy name is the one used in the Python reference and in
-`results/python_reference/*` (the CSVs there already use the canonical names). Both forms are
+Canonical names are snake_case. The legacy name is the one used in the earlier GPU reference runs
+and in `results/reference/*` (the CSVs there already use the canonical names). Both forms are
 accepted on the command line. `C` = number of classes.
 
 ```text
@@ -60,9 +60,8 @@ Notes:
   uses the MAX, MIN and SUM-mod-8 operators from ListOps, with ABSDIFF replacing MED, and values 0–7.
   It is **not** the ListOps benchmark (nested, variable length). It is the largest piece of ListOps
   that fits one feed-forward pass over 8 binary variables.
-- `random_table4` and `random_table8` are declared random truth tables: `torch.randint(0, 2, (n,))`
-  with generator seed 99, embedded in `src/tasks.rs`. The 4-input table equals the first 16 entries
-  of the 8-input table.
+- `random_table4` and `random_table8` are declared random truth tables generated with seed 99 and
+  embedded in `src/tasks.rs`. The 4-input table equals the first 16 entries of the 8-input table.
 - The `digits_*` tasks use only the 100 patterns whose two nibbles are both ≤ 9. In those tasks
   a = bits 0–3 and b = bits 4–7.
 - Task groups on the command line: `core` (24 tasks over all patterns), `digits` (7 tasks), `controls`
@@ -88,9 +87,9 @@ Each condition changes exactly one thing relative to `plastic`:
   long200                  extended effort: 200 epochs, lr 3e-3 (long200)
 ```
 
-Fixed control seeds (as in the reference): label shuffle 777, ALPN→KC rewire 4321, KC→MBON controls
-1234, KC subset 77, held-out pattern split 500 + run seed, noise stream 1000 + run seed, decoder
-20270000 + run seed.
+Fixed control seeds (unchanged from the reference runs): label shuffle 777, ALPN→KC rewire 4321,
+KC→MBON controls 1234, KC subset 77, held-out pattern split 500 + run seed, noise stream 1000 + run
+seed, decoder 20270000 + run seed.
 
 ## Suites (`fruitfly bench --suite NAME`)
 
@@ -113,5 +112,6 @@ Real ListOps (nested, variable length), SCAN/gSCAN (sequence→sequence), and re
 recurrence that carries intermediate results. RAVEN and SVRT need visual encoders. See the roadmap in
 the README.
 
-The MNIST image-pair battery and the recurrent MBON→KC loop experiments exist only in the Python
-reference (`python/reference/mnist_pairs_*.py`). Their results are in `results/python_reference/`.
+The MNIST image-pair battery and the recurrent MBON→KC loop are outside this crate. Their curated
+results are in `results/reference/` and discussed in the
+[feasibility report](feasibility_report.md).

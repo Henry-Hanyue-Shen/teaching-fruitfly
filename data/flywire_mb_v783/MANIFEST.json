@@ -1,5 +1,5 @@
 {
-  "source": "FlyWire v783 connectome (Dorkenwald et al. 2024; Schlegel et al. 2024), as packaged for the Shiu et al. 2024 LIF model; mushroom-body subgraph extracted by python/prior_rounds/extract_mb_graph.py",
+  "source": "FlyWire v783 connectome (Dorkenwald et al. 2024; Schlegel et al. 2024), as packaged for the Shiu et al. 2024 LIF model; mushroom-body subgraph extracted from the Shiu-model package (see data/README.md)",
   "license": "CC BY 4.0 (FlyWire data and annotations); attribution required, see data/README.md",
   "source_npz_sha256": "38158227a9d6d8abfe2b62672c6dca77feb198ad4a08010d3f17a1e4488cccfc",
   "n_neurons": {

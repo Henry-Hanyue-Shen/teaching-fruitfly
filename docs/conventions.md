@@ -13,8 +13,8 @@
   `add3x3_mod8` and `digits_sum_mod10`. Legacy names (`maj5`, `cmp3`, `d_sum19`, …) are accepted as
   aliases and recorded in each run record as `legacy_task`.
 - **Conditions:** describe the single change relative to `plastic`, for example `linear_kc`,
-  `alpn_kc_rewired`, `kc_mbon_shuffle_weights` and `holdout25`. A legacy-group → condition map is in
-  `python/tools/curate_results.py`.
+  `alpn_kc_rewired`, `kc_mbon_shuffle_weights` and `holdout25`. The reference tables under
+  `results/reference/` also record the legacy group names.
 - **Edge files:** `<pre>_to_<post>.csv` with the header `pre,post,synapses`. Indices are local within
   each class.
 
@@ -24,13 +24,10 @@
 |---|---|---|
 | `src/`, `tests/` | Rust implementation, unit, parity and smoke tests | yes |
 | `data/flywire_mb_v783/` | compact connectome export (about 1.3 MB) + MANIFEST with hashes | yes |
-| `data/local/` | your local MNIST / npz inputs for the Python reference | no (gitignored) |
+| `data/local/` | local data inputs | no (gitignored) |
 | `docs/` | curated reports and definitions | yes |
-| `results/python_reference/` | curated tables and figures from the completed Python runs | yes |
+| `results/reference/` | curated tables and figures from the completed GPU reference runs | yes |
 | `results/rust/` | measured Rust runs (summary CSVs + compact run tables) | yes |
-| `python/reference/` | the Python implementation that produced the reported results | yes (legacy/reference) |
-| `python/prior_rounds/` | archival scripts from the prior MNIST/teachability rounds | yes (archival, not maintained) |
-| `python/tools/` | export, fixture and curation scripts | yes |
 | `work/` | scratch outputs: bench runs, caches, logs | no (gitignored) |
 
 ## Run records (`runs.jsonl`)

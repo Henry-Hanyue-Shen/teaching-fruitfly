@@ -1,5 +1,5 @@
-//! Parity of the Rust core against the Python reference (fixture from
-//! `python/tools/export_parity_fixture.py`, torch autograd on CPU, float32).
+//! Parity of the Rust core against the original reference implementation
+//! (fixture exported on CPU, float32).
 
 use serde_json::Value;
 use teaching_fruitfly::flywire::Connectome;
@@ -9,10 +9,7 @@ use teaching_fruitfly::tasks;
 use teaching_fruitfly::train::{self, Plasticity, Rule};
 
 fn fixture() -> Value {
-    let p = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/tests/fixtures/python_reference_parity.json"
-    );
+    let p = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/reference_parity.json");
     serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
 }
 
@@ -29,7 +26,7 @@ fn close(a: f64, b: f64, rel: f64, abs: f64) -> bool {
 }
 
 #[test]
-fn rail_assignment_matches_python() {
+fn rail_assignment_matches_reference() {
     let fx = fixture();
     let conn = Connectome::load(None).unwrap();
     for (code, key) in [(RailCode::Dual, "dual"), (RailCode::Single, "single")] {
@@ -40,12 +37,12 @@ fn rail_assignment_matches_python() {
             .iter()
             .map(|x| x.as_u64().unwrap() as u16)
             .collect();
-        assert_eq!(a.rail_of_alpn, py, "{key} rail assignment differs from Python");
+        assert_eq!(a.rail_of_alpn, py, "{key} rail assignment differs from reference");
     }
 }
 
 #[test]
-fn task_labels_match_python_on_all_256_patterns() {
+fn task_labels_match_reference_on_all_256_patterns() {
     let fx = fixture();
     for (legacy, labels) in fx["labels"].as_object().unwrap() {
         let t = tasks::find(legacy).unwrap();
@@ -115,7 +112,7 @@ fn setup(fx: &Value) -> Setup {
 }
 
 #[test]
-fn forward_pass_matches_python() {
+fn forward_pass_matches_reference() {
     let fx = fixture();
     let st = setup(&fx);
     for i in 0..st.h.n_rows() {
@@ -150,7 +147,7 @@ fn forward_pass_matches_python() {
 }
 
 #[test]
-fn gradient_and_three_update_steps_match_python() {
+fn gradient_and_three_update_steps_match_reference() {
     let fx = fixture();
     let st = setup(&fx);
     let n = st.w0.w.len();
@@ -170,7 +167,7 @@ fn gradient_and_three_update_steps_match_python() {
         let a = grad[k * 96 + m] as f64;
         assert!(
             close(a, gpy[j] as f64, 1e-3, 1e-5 * gmax),
-            "grad edge ({k},{m}): rust {a} python {}",
+            "grad edge ({k},{m}): rust {a} reference {}",
             gpy[j]
         );
     }

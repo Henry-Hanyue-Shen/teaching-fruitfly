@@ -2,17 +2,10 @@
 /target/
 **/*.rs.bk
 
-# local inputs, caches, checkpoints, scratch outputs
+# local inputs and scratch outputs
 /work/
 /data/local/
-*.pt
-*.pth
-*.ckpt
-*.npz
 *.tar.gz
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
 
 # raw logs
 *.log

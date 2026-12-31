@@ -16,7 +16,7 @@ use teaching_fruitfly::train::{self, Rule};
 #[command(
     name = "fruitfly",
     version,
-    about = "Teaching a fixed FlyWire mushroom-body circuit logical/symbolic tasks (feasibility, not gain)"
+    about = "Teaching a fixed FlyWire mushroom-body circuit logical/symbolic tasks"
 )]
 struct Cli {
     /// Connectome export directory (default: $FRUITFLY_DATA_DIR or the committed data/flywire_mb_v783).
