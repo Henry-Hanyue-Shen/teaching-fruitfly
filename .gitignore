@@ -1,0 +1,24 @@
+# build
+/target/
+**/*.rs.bk
+
+# local inputs, caches, checkpoints, scratch outputs
+/work/
+/data/local/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.tar.gz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# raw logs
+*.log
+runs.jsonl
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store

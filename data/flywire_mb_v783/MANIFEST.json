@@ -1,0 +1,40 @@
+{
+  "source": "FlyWire v783 connectome (Dorkenwald et al. 2024; Schlegel et al. 2024), as packaged for the Shiu et al. 2024 LIF model; mushroom-body subgraph extracted by python/prior_rounds/extract_mb_graph.py",
+  "license": "CC BY 4.0 (FlyWire data and annotations); attribution required, see data/README.md",
+  "source_npz_sha256": "38158227a9d6d8abfe2b62672c6dca77feb198ad4a08010d3f17a1e4488cccfc",
+  "n_neurons": {
+    "alpn": 685,
+    "kc": 5177,
+    "mbon": 96
+  },
+  "projections": {
+    "alpn_to_kc": {
+      "edges": 27848,
+      "signed_synapse_sum": 327850,
+      "inhibitory_edges": 273
+    },
+    "kc_to_mbon": {
+      "edges": 62261,
+      "signed_synapse_sum": 256719,
+      "inhibitory_edges": 0
+    },
+    "mbon_to_kc": {
+      "edges": 10474,
+      "signed_synapse_sum": -5402,
+      "inhibitory_edges": 7086
+    },
+    "mbon_to_mbon": {
+      "edges": 1343,
+      "signed_synapse_sum": -8187,
+      "inhibitory_edges": 709
+    }
+  },
+  "files": {
+    "alpn_to_kc.csv": "de11e16ee64d3035d6fec82e23debe9ac37e79f1180314716bbfd0ea96bfddcb",
+    "alpn_type_order_seed11.csv": "101e916a10c0cd04d413bedc248820670b25590999300b596bb3d37de7de4f4d",
+    "kc_to_mbon.csv": "bf3afdf637b08ded6cc0f4c5ed6053915fa74c01a38e682a7b6f9d2a39a831e4",
+    "mbon_to_kc.csv": "3d97557070bf139860b491edff6cd096b5744ee48df31ee474ef883dc9ca5a2d",
+    "mbon_to_mbon.csv": "f23b73b358dae10021331576a1f89233a2ea99d041137ef167f6a019a3e35309",
+    "neurons.csv": "9589f31b37905918250563ef76dc1d4e0c311a837241690ccdd79f2fe1c018e9"
+  }
+}

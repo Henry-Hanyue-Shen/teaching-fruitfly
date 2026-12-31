@@ -1,0 +1,32 @@
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_frozenloop --loop mk --loop_frozen --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_rewire --loop mk --loop_rewire --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks xor_parity --seeds 1
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks xor_parity --seeds 1
+python python/reference/mnist_pairs_loop.py --group mk_frozenloop --loop mk --loop_frozen --tasks xor_parity --seeds 1
+python python/reference/mnist_pairs_loop.py --group mk_rewire --loop mk --loop_rewire --tasks xor_parity --seeds 1
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks xor_parity --seeds 2
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks xor_parity --seeds 2
+python python/reference/mnist_pairs_loop.py --group mk_frozenloop --loop mk --loop_frozen --tasks xor_parity --seeds 2
+python python/reference/mnist_pairs_loop.py --group mk_rewire --loop mk --loop_rewire --tasks xor_parity --seeds 2
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks sum_mod10 --seeds 0
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks sum_mod10 --seeds 0
+python python/reference/mnist_pairs_loop.py --group mm_plastic --loop mm --loop_gain 0.3 --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks sum_mod10 --seeds 1
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks sum_mod10 --seeds 1
+python python/reference/mnist_pairs_loop.py --group mm_plastic --loop mm --loop_gain 0.3 --tasks xor_parity --seeds 1
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks sum_mod10 --seeds 2
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks sum_mod10 --seeds 2
+python python/reference/mnist_pairs_loop.py --group mm_plastic --loop mm --loop_gain 0.3 --tasks xor_parity --seeds 2
+python python/reference/mnist_pairs_loop.py --group mk_shuffle --loop mk --labels shuffle --tasks xor_parity --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_frozenloop --loop mk --loop_frozen --tasks sum_mod10 --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_rewire --loop mk --loop_rewire --tasks sum_mod10 --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_plastic --loop mk --tasks and_odd,left_digit --seeds 0
+python python/reference/mnist_pairs_loop.py --group none_samepath --loop none --tasks and_odd,left_digit --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_plastic_B --loop mk --pairs B --tasks same --seeds 0
+python python/reference/mnist_pairs_loop.py --group none_samepath_B --loop none --pairs B --tasks same --seeds 0
+python python/reference/mnist_pairs_loop.py --group mk_plastic_B --loop mk --pairs B --tasks same --seeds 1
+python python/reference/mnist_pairs_loop.py --group none_samepath_B --loop none --pairs B --tasks same --seeds 1
+python python/reference/mnist_pairs_loop.py --group mk_plastic_B --loop mk --pairs B --tasks same --seeds 2
+python python/reference/mnist_pairs_loop.py --group none_samepath_B --loop none --pairs B --tasks same --seeds 2
