@@ -39,6 +39,16 @@ Writes structural statistics (`stats.json`), sensory → descending/motor reacha
 sugar-GRN → MN9 response (21 sugar GRNs at 200 Hz, 1 s, 30 trials, seed 20261231). About 35 s on 12
 threads.
 
+## Phase 1: frozen-brain symbolic battery
+
+```bash
+for v in full shuffle_deg mb_only sign_shuffle; do
+  ffb battery --variant $v --backend cuda --data data/derived/v783 --mb ../data/flywire_mb_v783 --out results/battery
+done
+```
+
+About 5–40 min per variant on a shared A6000; the central readout features take 4.5 GB of RAM.
+
 ## Phase 2: P1 plasticity, rule search, calculus probe
 
 Common arguments: `A="--data data/derived/v783 --mb ../data/flywire_mb_v783 --backend cuda --out-dir runs"`

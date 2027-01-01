@@ -1,10 +1,46 @@
 # teaching-fruitfly
 
+Teaching cognitive and symbolic tasks to a digital *Drosophila* with the real FlyWire v783 wiring.
+The repository has two Rust crates:
+
+| part | crate | scope |
+|---|---|---|
+| **Mushroom body** (repository root) | `teaching-fruitfly`, binary `fruitfly` | the 685 ALPN → 5,177 KC → 96 MBON circuit; only the 62,261 KC→MBON weights learn; task battery, AdamW oracle and local three-factor rule on CPU |
+| **Full brain** ([`fullbrain/`](fullbrain/)) | `fruitfly-fullbrain`, binary `ffb` | the whole adult brain (138,639 neurons, 15.09 M connections, 54.5 M synapses): data pipeline, Shiu LIF spiking model, full-brain rate model on CPU/CUDA, KC→MBON plasticity *inside* the full recurrent brain (BPTT and local rules), Heuristic Learning vs CMA-ES, Calculus-I probes, controls, Lean proofs |
+
+## Full brain in brief
+
+- **The whole FlyWire v783 brain runs in Rust.** The public files are converted byte-identically;
+  the Shiu LIF reproduces the sugar-GRN → MN9 activation (94.4 Hz); a full-brain rate model runs on
+  CPU and CUDA. On identical inputs the Rust engine reproduces the earlier reference runs: 68
+  checkpoint evaluations agree within 0.26 pp.
+- **Plasticity inside the full brain works, but weakly.** With a fixed decoder, training only the
+  62,261 KC→MBON synapses inside the recurrent brain raises a 5-task symbolic battery from 33.6%
+  to 44.7% (BPTT, 256 updates) or 47.4–47.8% (HL-selected local rule, 64 updates). A frozen brain
+  with a *trained* readout of the same parameter count reaches 83.6–91.5%. The 96-MBON output stage
+  is the bottleneck, and the FlyWire synapse counts give no advantage over permuted magnitudes.
+- **Heuristic Learning beats equal-budget CMA-ES**, again in the Rust rerun: validation 0.464 vs
+  0.394 and sealed test 47.4% vs 37.4%, with 10 full-brain evaluations each. It works as a tuner of
+  the three-factor rule, not as rule discovery.
+- **Calculus-I graph-property probes do not generalise beyond the input.** No brain arm, plastic
+  or frozen, beats a no-brain readout of the input on held-out parameter ranges or compositions.
+  These are classifiers, not calculus.
+- **The rate-trained weights do not transfer to the spiking model.** Predictions collapse to
+  constant classes; the rate → spiking reduction and the input interface are mismatched.
+- **Frozen full-brain reservoirs** (milestone, reference implementation): the central-brain readout
+  learns more of the symbolic battery than the trained MB did (parity-5 86.5% vs 77.7%). A
+  degree-preserving shuffled connectome does as well, and no readout generalises to held-out
+  task-relevant input combinations (see the correction below).
+
+Details, tables and commands: [fullbrain/README.md](fullbrain/README.md).
+
+# Mushroom-body model
+
 A digital *Drosophila* mushroom body with the real FlyWire v783 wiring. The circuit topology and
 the readout are fixed; learning changes only the 62,261 KC→MBON synaptic weights. The circuit
 acquires logical, symbolic and digit tasks from a declared interface.
 
-This repository is a Rust crate (`teaching-fruitfly`, binary `fruitfly`) that implements the
+The root crate (`teaching-fruitfly`, binary `fruitfly`) implements the
 fixed-connectome rate model, the task battery, training with an analytic-gradient AdamW oracle or a
 local three-factor rule, the wiring controls and the evaluation pipeline on CPU.
 
@@ -68,6 +104,12 @@ GPU reference runs ([full report](docs/feasibility_report.md), tables in
   Boolean functions generalise (XOR 100%, parity-3 99.98 ± 0.02%, equality 97.02 ± 1.49%) while
   arithmetic does not: add mod 8 61.09 ± 3.52%, ListOps-1 37.01 ± 4.20%, clean-digit
   `(a+b) mod 10` 15.40 ± 3.96% and 19-class `a+b` 10.15 ± 1.24%.
+  *Correction from the full-brain study:* this split held out 25% of the 8-bit patterns, so every
+  task-relevant bit combination of XOR, parity-3 and equality was still seen in training. Holding
+  out 25% of the task-relevant combinations instead gives 0–9% on XOR, parity-3 and add mod 8 for
+  every full-brain, MB-only and shuffled readout (systematically wrong, not chance). The Boolean
+  "generalisation" above is therefore an evaluation artifact; the mushroom-body model itself has
+  not been rerun under the task-relevant split.
 - **A local rule is sufficient.** The local three-factor rule (presynaptic KC rate × local f–I
   derivative × class-error broadcast through the frozen decoder, with per-synapse metaplastic
   normalisation) matches or exceeds AdamW on every task tested: parity-5 90.08 ± 0.94% vs
@@ -102,7 +144,7 @@ and the control conditions, with the same fixed connectome, interfaces and decod
   weights within each KC's real targets; the Rust crate keeps that as `kc_mbon_shuffle_weights` and
   adds the topology rewire `kc_mbon_rewired` used here.
 
-## Rust implementation and quickstart
+## Rust implementation and quickstart (mushroom body)
 
 The crate covers connectome loading, the declared symbolic interfaces, the 31-task battery, the
 LIF rate model, the plastic KC→MBON layer with an analytic gradient, the AdamW oracle and the local
@@ -134,6 +176,7 @@ batch 512, 30 epochs, AdamW lr 1e-3, wd 1e-4, cosine schedule.
 | `docs/` | [feasibility report](docs/feasibility_report.md), [Rust implementation](docs/rust_implementation.md), [benchmarks](docs/benchmarks.md), [methods and limitations](docs/methods_and_limitations.md), [prior MNIST and teachability](docs/prior_mnist_teachability.md), [conventions](docs/conventions.md), [status](docs/status.md) |
 | `results/reference/` | curated tables and figures from the completed GPU reference runs |
 | `results/rust/` | measured Rust runs on CPU: summaries, run tables, learning curves, comparison with the reference |
+| `fullbrain/` | the full-brain crate, its results, Lean proofs and data pipeline ([README](fullbrain/README.md)) |
 
 ## Limitations and scope
 
@@ -184,6 +227,7 @@ batch 512, 30 epochs, AdamW lr 1e-3, wd 1e-4, cosine schedule.
 
 ## Status and license
 
-The logical/symbolic feasibility phase is complete. The Rust crate covers the symbolic battery; see
-[docs/status.md](docs/status.md). The code license has not been chosen yet. The data in
+The logical/symbolic feasibility phase of the mushroom-body model is complete; the root crate covers
+the symbolic battery (see [docs/status.md](docs/status.md)). The full-brain phase is in
+[fullbrain/](fullbrain/). The code license has not been chosen yet. The data in
 `data/flywire_mb_v783/` remains under its original CC BY 4.0 terms.

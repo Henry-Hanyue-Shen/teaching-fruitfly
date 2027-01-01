@@ -1,6 +1,6 @@
 # Full-brain results
 
-Everything under `phase1/`, `phase2/`, `parity/` and `spiking/` was produced by this crate (seed 0,
+Everything under `phase1/`, `battery/`, `phase2/`, `parity/` and `spiking/` was produced by this crate (seed 0,
 RTX A6000 for the rate model, CPU for the spiking model). `reference/` holds the outputs of the
 earlier GPU implementation of the same study, for comparison only.
 
@@ -13,6 +13,7 @@ earlier GPU implementation of the same study, for comparison only.
 | `phase2/TABLES.md` | per-head tables for every split, weight/health statistics and learning curves (`ffb tables --runs phase2/runs`) |
 | `phase2/comparison_with_reference.md` | Rust rerun vs reference, run by run and head by head |
 | `parity/` | the 12 reference checkpoints evaluated by the Rust engine on identical inputs ([README](parity/README.md)) |
+| `battery/` | Phase-1 frozen-brain symbolic battery: 4 graph variants × 10 readouts × 31 tasks, held-out combinations ([README](battery/README.md)) |
 | `spiking/` | rate-trained BPTT checkpoint evaluated in the Rust Shiu LIF (`ffb spike-validate`) |
 | `reference/` | reference per-split accuracies (`phase2_reference_accuracy.csv`), its search logs, its checkpoints (`ckpt/`) and a second run of the reference on two rules (`reference_repeat_runs.json`) |
 
