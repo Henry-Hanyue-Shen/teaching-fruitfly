@@ -1,0 +1,41 @@
+[package]
+name = "fruitfly-fullbrain"
+version = "0.1.0"
+edition = "2021"
+description = "Full FlyWire v783 adult fly brain: connectome conversion and analysis, Shiu LIF simulation, mean-field rate model (CPU/CUDA), KC->MBON plasticity (BPTT and local rules), rule search and evaluation"
+rust-version = "1.87"
+repository = "https://github.com/Henry-Hanyue-Shen/teaching-fruitfly"
+publish = false
+
+[lib]
+name = "fruitfly_fullbrain"
+
+[[bin]]
+name = "ffb"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rand = "0.8"
+rand_chacha = "0.3"
+csv = "=1.4.0"
+matrixmultiply = "=0.3.10"
+half = "=2.7.1"
+md5 = { version = "=0.8.0", optional = true }
+parquet = { version = "=58.3.0", default-features = false, features = ["brotli"], optional = true }
+ryu = { version = "=1.0.24", optional = true }
+cudarc = { version = "=0.19.10", optional = true, default-features = false, features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-12000"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[features]
+default = ["convert"]
+convert = ["dep:md5", "dep:parquet", "dep:ryu"]
+cuda = ["dep:cudarc"]

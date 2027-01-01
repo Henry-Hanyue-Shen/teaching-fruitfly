@@ -1,0 +1,30 @@
+[
+  {
+    "expr": "pre*da",
+    "eta": 8000.0,
+    "decay": 0.02,
+    "sched": "cos",
+    "why": "Tests whether baseline learning was too weak; cosine taper and anchoring limit accumulated drift."
+  },
+  {
+    "expr": "pre*da*(0.1+post/(0.05+post))",
+    "eta": 12000.0,
+    "decay": 0.01,
+    "sched": "cos",
+    "why": "Prioritizes responsive MBONs while retaining a small learning pathway for silent neurons."
+  },
+  {
+    "expr": "pre*tanh(5*da)*sqrt(w0)/(1+w/20)",
+    "eta": 1500.0,
+    "decay": 0.02,
+    "sched": "const",
+    "why": "Amplifies weak dopamine, bounds strong errors, and scales plasticity by initial strength while damping large weights."
+  },
+  {
+    "expr": "pre*tanh(5*us)/(1+w/20)",
+    "eta": 1500.0,
+    "decay": 0.05,
+    "sched": "cos",
+    "why": "Tests prediction-independent valence learning with bounded dopamine and stronger anchoring."
+  }
+]

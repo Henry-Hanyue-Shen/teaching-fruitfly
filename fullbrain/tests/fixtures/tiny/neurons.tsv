@@ -1,0 +1,7 @@
+idx	root_id	super_class	cell_class	cell_sub_class	cell_type	side	flow	nerve	top_nt	top_nt_conf	in_shiu
+0	100	sensory			source				acetylcholine		1
+1	101	central			inhibitor				gaba		1
+2	102	central			relay				acetylcholine		1
+3	103	descending			target				acetylcholine		1
+4	104	motor			isolated_loop				glutamate		1
+5	105	motor			isolated						1

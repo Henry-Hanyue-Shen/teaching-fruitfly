@@ -1,0 +1,81 @@
+{
+  "stats": {
+    "n": 138639,
+    "e": 15091983,
+    "total_synapses": 54492922,
+    "counts_per_super_class": {
+      "": 14,
+      "ascending": 1736,
+      "central": 32379,
+      "descending": 1299,
+      "endocrine": 76,
+      "motor": 110,
+      "optic": 77530,
+      "sensory": 16352,
+      "sensory_ascending": 581,
+      "visual_centrifugal": 524,
+      "visual_projection": 8038
+    },
+    "in_degree": {
+      "min": 0,
+      "max": 10356,
+      "mean": 108.85813515677407,
+      "p50": 69,
+      "p90": 229,
+      "p95": 333,
+      "p99": 662
+    },
+    "out_degree": {
+      "min": 0,
+      "max": 9783,
+      "mean": 108.85813515677407,
+      "p50": 79,
+      "p90": 205,
+      "p95": 288,
+      "p99": 599
+    },
+    "in_synapses": {
+      "min": 0,
+      "max": 69948,
+      "mean": 393.05622516030843,
+      "p50": 198,
+      "p90": 816,
+      "p95": 1378,
+      "p99": 3475
+    },
+    "out_synapses": {
+      "min": 0,
+      "max": 99871,
+      "mean": 393.05622516030843,
+      "p50": 227,
+      "p90": 786,
+      "p95": 1203,
+      "p99": 2950
+    },
+    "excitatory_synapses": 32494717,
+    "inhibitory_synapses": 21998205,
+    "excitatory_synapse_fraction": 0.5963107832609894,
+    "inhibitory_synapse_fraction": 0.4036892167390106,
+    "weak_components": {
+      "count": 89,
+      "largest": 138113,
+      "singleton_count": 0
+    },
+    "strong_components": {
+      "count": 2624,
+      "largest": 135403,
+      "singleton_count": 2425
+    }
+  },
+  "reach_sensory_and_sensory_ascending_to_descending_and_motor": {
+    "source_count": 16933,
+    "target_count": 1409,
+    "reachable_targets": 1409,
+    "unreachable_targets": 0,
+    "reachable_neurons": 138604,
+    "hop_histogram": {
+      "1": 820,
+      "2": 589
+    }
+  }
+}

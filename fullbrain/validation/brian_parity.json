@@ -1,0 +1,56 @@
+{
+  "brian2_version": "2.10.1",
+  "numpy_version": "2.6.0",
+  "cases": [
+    {
+      "case": "chain",
+      "steps": 400,
+      "neurons": 2,
+      "max_abs_v_error_mv": 3.552713678800501e-13,
+      "max_abs_g_error_mv": 6.661338147750939e-16,
+      "exact_spike_raster_match": true,
+      "exact_refractory_match": true,
+      "spikes": 1
+    },
+    {
+      "case": "refractory_and_mixed_inputs",
+      "steps": 160,
+      "neurons": 3,
+      "max_abs_v_error_mv": 1.7053025658242404e-13,
+      "max_abs_g_error_mv": 1.4210854715202004e-14,
+      "exact_spike_raster_match": true,
+      "exact_refractory_match": true,
+      "spikes": 6
+    },
+    {
+      "case": "actual_poisson_input_p1_zero_refractory",
+      "steps": 200,
+      "neurons": 2,
+      "max_abs_v_error_mv": 1.4210854715202004e-14,
+      "max_abs_g_error_mv": 2.842170943040401e-14,
+      "exact_spike_raster_match": true,
+      "exact_refractory_match": true,
+      "spikes": 105
+    },
+    {
+      "case": "silenced_source",
+      "steps": 80,
+      "neurons": 2,
+      "max_abs_v_error_mv": 0.0,
+      "max_abs_g_error_mv": 0.0,
+      "exact_spike_raster_match": true,
+      "exact_refractory_match": true,
+      "spikes": 1
+    },
+    {
+      "case": "convergent_signed_edges",
+      "steps": 300,
+      "neurons": 5,
+      "max_abs_v_error_mv": 3.055333763768431e-13,
+      "max_abs_g_error_mv": 7.105427357601002e-15,
+      "exact_spike_raster_match": true,
+      "exact_refractory_match": true,
+      "spikes": 16
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "N": 6,
+  "E": 5,
+  "total_synapses": 20,
+  "md5": {
+    "neurons.tsv": "72ad72c603555a7eed14a80290fb092a",
+    "edges.bin": "38a00b7a1fa1e151f7193edceada0324"
+  }
+}

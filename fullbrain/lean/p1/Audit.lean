@@ -1,0 +1,29 @@
+import P1HL
+
+#print axioms P1HL.softplus_pos
+#print axioms P1HL.softplus_strictMono
+#print axioms P1HL.signed_softplus_positive
+#print axioms P1HL.signed_softplus_negative
+#print axioms P1HL.signed_softplus_same_sign
+#print axioms P1HL.softplus_inverse_init
+#print axioms P1HL.signed_softplus_inverse_init
+#print axioms P1HL.projectedUpdate_mem_Icc
+#print axioms P1HL.projectedTrajectory_mem_Icc
+#print axioms P1HL.projected_fold_mem_Icc
+#print axioms P1HL.projected_signed_nonnegative
+#print axioms P1HL.rateStep_mem_Icc
+#print axioms P1HL.rateTrajectory_mem_Icc
+#print axioms P1HL.finite_time_mean_mem_Icc
+#print axioms P1HL.rate_time_mean_mem_Icc
+#print axioms P1HL.scalarState_hasDerivAt
+#print axioms P1HL.scalarLoss_hasDerivAt_tangent
+#print axioms P1HL.adjoint_telescope
+#print axioms P1HL.adjoint_sum_identity
+#print axioms P1HL.finiteAdjoint_terminal
+#print axioms P1HL.finiteAdjoint_step
+#print axioms P1HL.scalar_bptt_hasDerivAt
+#print axioms P1HL.scalar_bptt_deriv
+#print axioms P1HL.scalar_bptt_constructed_hasDerivAt
+#print axioms P1HL.fixed_decoder_equal_features
+#print axioms P1HL.fixed_linear_decoder_change
+#print axioms P1HL.fixed_normalized_decoder_change
