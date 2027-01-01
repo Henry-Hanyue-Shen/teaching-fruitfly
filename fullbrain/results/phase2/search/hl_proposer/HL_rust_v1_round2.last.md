@@ -1,0 +1,1 @@
+[{"expr":"pre*da/(0.5+pre)","eta":6000.0,"decay":0.01,"sched":"cos","why":"Tests weaker KC saturation after aggressive saturation underperformed, preserving stronger rate differences with the best-performing cosine schedule."}]

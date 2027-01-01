@@ -1,0 +1,2 @@
+MN9 CB0701 720575940618238523: 61.800 +- 4.802 Hz (mean +- trial SD, 30 trials)
+MN9 CB0701 720575940660219265: 94.367 +- 3.439 Hz (mean +- trial SD, 30 trials)

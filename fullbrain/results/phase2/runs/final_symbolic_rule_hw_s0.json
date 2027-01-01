@@ -1,0 +1,188 @@
+{
+  "E_frozen": 15029722,
+  "Ep_trainable": 62261,
+  "args": {
+    "arm": "rule",
+    "backend": "cuda",
+    "bs": 128,
+    "decay": 0.0,
+    "epochs": 2,
+    "eta": 1000.0,
+    "expr": "pre*da",
+    "init": "counts",
+    "l2log": 0.0010000000474974513,
+    "lr": 0.10000000149011612,
+    "n_train": null,
+    "name": "final_symbolic_rule_hw_s0",
+    "no_test": false,
+    "resume": null,
+    "ro_epochs": 30,
+    "sched": "const",
+    "seed": 0,
+    "sur": 5.0,
+    "task": "symbolic"
+  },
+  "backend": "cuda",
+  "decoder": "fixed Gaussian 96->C per head, frozen MBON z-score",
+  "engine": "rust",
+  "final_eval": {
+    "test": {
+      "acc": [
+        0.5048828125,
+        0.49072265625,
+        0.17578125,
+        0.16845703125,
+        0.44287109375
+      ],
+      "health": {
+        "active_KC": 0.037036750591558816,
+        "active_MBON": 0.2576548258463542,
+        "frac_active": 0.027461158115681734,
+        "frac_sat": 0.0007763460205101018,
+        "max_rate": 440.1994857788086,
+        "nan": false,
+        "settle_delta": 0.03385804171738799
+      }
+    },
+    "val": {
+      "acc": [
+        0.4853515625,
+        0.470703125,
+        0.1513671875,
+        0.16796875,
+        0.4599609375
+      ],
+      "health": {
+        "active_KC": 0.03743627915539888,
+        "active_MBON": 0.259002685546875,
+        "frac_active": 0.02753452057817425,
+        "frac_sat": 0.0007763108008929666,
+        "max_rate": 440.1494598388672,
+        "nan": false,
+        "settle_delta": 0.034169518276129664
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "health": {
+        "active_KC": 0.03522774259947846,
+        "active_MBON": 0.22751871744791669,
+        "frac_active": 0.02639291895227894,
+        "frac_sat": 0.0007760572196495936,
+        "max_rate": 440.18565368652344,
+        "nan": false,
+        "settle_delta": 0.025539453695132407
+      },
+      "sec": 35.921503557,
+      "val_acc": [
+        0.4853515625,
+        0.4677734375,
+        0.150390625,
+        0.1669921875,
+        0.4619140625
+      ]
+    },
+    {
+      "epoch": 1,
+      "health": {
+        "active_KC": 0.03743627915539888,
+        "active_MBON": 0.259002685546875,
+        "frac_active": 0.02753452057817425,
+        "frac_sat": 0.0007763108008929666,
+        "max_rate": 440.1494598388672,
+        "nan": false,
+        "settle_delta": 0.034169518276129664
+      },
+      "sec": 40.185465818,
+      "val_acc": [
+        0.4853515625,
+        0.470703125,
+        0.1513671875,
+        0.16796875,
+        0.4599609375
+      ]
+    }
+  ],
+  "init": "Counts",
+  "init_eval": {
+    "test": {
+      "acc": [
+        0.4775390625,
+        0.4990234375,
+        0.12109375,
+        0.08935546875,
+        0.4912109375
+      ],
+      "health": {
+        "active_KC": 0.035094377776704655,
+        "active_MBON": 0.15575663248697916,
+        "frac_active": 0.026739085525176898,
+        "frac_sat": 0.0007757508089805178,
+        "max_rate": 440.2402038574219,
+        "nan": false,
+        "settle_delta": 0.030731105329999352
+      }
+    },
+    "val": {
+      "acc": [
+        0.4990234375,
+        0.4833984375,
+        0.1357421875,
+        0.0986328125,
+        0.4814453125
+      ],
+      "health": {
+        "active_KC": 0.035348468888835236,
+        "active_MBON": 0.15550740559895834,
+        "frac_active": 0.026758132294123587,
+        "frac_sat": 0.0007757613748656583,
+        "max_rate": 440.18670654296875,
+        "nan": false,
+        "settle_delta": 0.030938242983075372
+      }
+    }
+  },
+  "n_classes": [
+    2,
+    2,
+    8,
+    8,
+    2
+  ],
+  "name": "final_symbolic_rule_hw_s0",
+  "splits": {
+    "test": [
+      5120,
+      7168
+    ],
+    "train": [
+      0,
+      4096
+    ],
+    "val": [
+      4096,
+      5120
+    ]
+  },
+  "tasks": [
+    "xor2",
+    "parity4",
+    "add3x3_mod8",
+    "listops1",
+    "random_table8"
+  ],
+  "wall_s": 130.3,
+  "weights": {
+    "drift_rel_l2": 1.8709405548848297,
+    "frac_zero(<1e-3)": 0.0339699009010456,
+    "max_w": 200.0,
+    "mean_w": 5.861974637304917,
+    "min_w": 0.0,
+    "nan": false,
+    "sign_violations": 0,
+    "spearman_w_vs_true_counts": 0.7072409817684174,
+    "spearman_w_vs_w0": 0.7072409817684174
+  }
+}

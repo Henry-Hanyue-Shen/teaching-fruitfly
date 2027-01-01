@@ -1,0 +1,443 @@
+{
+  "mode": "hl",
+  "budget_brain_evals": 10,
+  "n_proposals_total": 10,
+  "n_locality_rejections": 0,
+  "best": {
+    "id": 1,
+    "source": "hl_round0",
+    "expr": "pre*da/(0.2+pre)",
+    "eta": 3000.0,
+    "decay": 0.01,
+    "sched": "cos",
+    "why": "Normalize presynaptic activity to strengthen weak KC contributions while limiting domination by high firing rates.",
+    "score": 0.463671875,
+    "val_acc": [
+      0.8125,
+      0.5234375,
+      0.158203125,
+      0.2412109375,
+      0.5830078125
+    ],
+    "health": {
+      "active_KC": 0.03787089379708325,
+      "active_MBON": 0.40131632486979163,
+      "frac_active": 0.027779332136880677,
+      "frac_sat": 0.0007760501757261666,
+      "max_rate": 440.0971984863281,
+      "nan": false,
+      "settle_delta": 0.030106510230790813
+    },
+    "weights": {
+      "drift_rel_l2": 3.6928002749824915,
+      "frac_zero(<1e-3)": 0.0035335121504633717,
+      "max_w": 190.458251953125,
+      "mean_w": 9.513239977215411,
+      "min_w": 0.0,
+      "nan": false,
+      "sign_violations": 0,
+      "spearman_w_vs_true_counts": 0.44071377500572967,
+      "spearman_w_vs_w0": 0.44071377500572967
+    },
+    "error": null,
+    "sec": 48.2
+  },
+  "log": [
+    {
+      "id": 0,
+      "source": "anchor",
+      "expr": "pre*da",
+      "eta": 1000.0,
+      "decay": 0.0,
+      "sched": "const",
+      "why": "hand-written anchor",
+      "score": 0.350390625,
+      "val_acc": [
+        0.482421875,
+        0.4697265625,
+        0.1396484375,
+        0.19921875,
+        0.4609375
+      ],
+      "health": {
+        "active_KC": 0.03607546751255554,
+        "active_MBON": 0.22364298502604166,
+        "frac_active": 0.027120098387268372,
+        "frac_sat": 0.0007760642635730205,
+        "max_rate": 440.1627655029297,
+        "nan": false,
+        "settle_delta": 0.03106760681439657
+      },
+      "weights": {
+        "drift_rel_l2": 1.1897190882443431,
+        "frac_zero(<1e-3)": 0.032395881852202824,
+        "max_w": 149.5906982421875,
+        "mean_w": 5.174252683976863,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.7559669438446242,
+        "spearman_w_vs_w0": 0.7559669438446242
+      },
+      "error": null,
+      "sec": 48.9
+    },
+    {
+      "id": 1,
+      "source": "hl_round0",
+      "expr": "pre*da/(0.2+pre)",
+      "eta": 3000.0,
+      "decay": 0.01,
+      "sched": "cos",
+      "why": "Normalize presynaptic activity to strengthen weak KC contributions while limiting domination by high firing rates.",
+      "score": 0.463671875,
+      "val_acc": [
+        0.8125,
+        0.5234375,
+        0.158203125,
+        0.2412109375,
+        0.5830078125
+      ],
+      "health": {
+        "active_KC": 0.03787089379708325,
+        "active_MBON": 0.40131632486979163,
+        "frac_active": 0.027779332136880677,
+        "frac_sat": 0.0007760501757261666,
+        "max_rate": 440.0971984863281,
+        "nan": false,
+        "settle_delta": 0.030106510230790813
+      },
+      "weights": {
+        "drift_rel_l2": 3.6928002749824915,
+        "frac_zero(<1e-3)": 0.0035335121504633717,
+        "max_w": 190.458251953125,
+        "mean_w": 9.513239977215411,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.44071377500572967,
+        "spearman_w_vs_w0": 0.44071377500572967
+      },
+      "error": null,
+      "sec": 48.2
+    },
+    {
+      "id": 2,
+      "source": "hl_round0",
+      "expr": "pre*da*(0.2+post/(0.1+post))",
+      "eta": 10000.0,
+      "decay": 0.01,
+      "sched": "cos",
+      "why": "Favor responsive MBONs while retaining updates for silent neurons; test stronger learning than the near-chance baseline.",
+      "score": 0.392578125,
+      "val_acc": [
+        0.615234375,
+        0.498046875,
+        0.171875,
+        0.1376953125,
+        0.5400390625
+      ],
+      "health": {
+        "active_KC": 0.03915059246426502,
+        "active_MBON": 0.18621826171875,
+        "frac_active": 0.027987811138550478,
+        "frac_sat": 0.0007763671522803829,
+        "max_rate": 440.18577575683594,
+        "nan": false,
+        "settle_delta": 0.04128074792217892
+      },
+      "weights": {
+        "drift_rel_l2": 1.7340252359220205,
+        "frac_zero(<1e-3)": 0.0052038997125006025,
+        "max_w": 177.62294006347656,
+        "mean_w": 5.4869226948016845,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.6023891199714492,
+        "spearman_w_vs_w0": 0.6023891199714492
+      },
+      "error": null,
+      "sec": 45.4
+    },
+    {
+      "id": 3,
+      "source": "hl_round0",
+      "expr": "pre*da*sqrt(w0)",
+      "eta": 3000.0,
+      "decay": 0.02,
+      "sched": "cos",
+      "why": "Scale plasticity sublinearly with anatomical synapse strength; stronger restoration limits departure from initial connectivity.",
+      "score": 0.4611328125,
+      "val_acc": [
+        0.7841796875,
+        0.53515625,
+        0.1591796875,
+        0.240234375,
+        0.5869140625
+      ],
+      "health": {
+        "active_KC": 0.03579326981118408,
+        "active_MBON": 0.35302734375,
+        "frac_active": 0.027400805779758945,
+        "frac_sat": 0.0007755993646268366,
+        "max_rate": 440.10597229003906,
+        "nan": false,
+        "settle_delta": 0.027265780795632993
+      },
+      "weights": {
+        "drift_rel_l2": 2.740634358904312,
+        "frac_zero(<1e-3)": 0.0017828174940974285,
+        "max_w": 164.5700225830078,
+        "mean_w": 8.22136234089314,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.5346877063913095,
+        "spearman_w_vs_w0": 0.5346877063913095
+      },
+      "error": null,
+      "sec": 45.1
+    },
+    {
+      "id": 4,
+      "source": "hl_round0",
+      "expr": "pre*(tanh(5*da)/5-0.1*abs(da)*post)",
+      "eta": 8000.0,
+      "decay": 0.01,
+      "sched": "const",
+      "why": "Bound dopamine outliers and add activity-dependent depression to explore sustained stronger updates with local runaway control.",
+      "score": 0.3388671875,
+      "val_acc": [
+        0.4853515625,
+        0.4697265625,
+        0.123046875,
+        0.1552734375,
+        0.4609375
+      ],
+      "health": {
+        "active_KC": 0.14030054809735368,
+        "active_MBON": 0.6158243815104167,
+        "frac_active": 0.03364991401905308,
+        "frac_sat": 0.0008211735491997201,
+        "max_rate": 440.171875,
+        "nan": false,
+        "settle_delta": 0.05134237321652711
+      },
+      "weights": {
+        "drift_rel_l2": 4.680933731042757,
+        "frac_zero(<1e-3)": 0.04863397632546859,
+        "max_w": 200.0,
+        "mean_w": 11.254654687323573,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.39603664790307735,
+        "spearman_w_vs_w0": 0.39603664790307735
+      },
+      "error": null,
+      "sec": 47.4
+    },
+    {
+      "id": 5,
+      "source": "hl_round1",
+      "expr": "pre*da/(0.05+pre)",
+      "eta": 3000.0,
+      "decay": 0.01,
+      "sched": "cos",
+      "why": "Tests stronger presynaptic normalization, extending the best observed rule toward equal influence among active KCs.",
+      "score": 0.4205078125,
+      "val_acc": [
+        0.708984375,
+        0.484375,
+        0.125,
+        0.232421875,
+        0.5517578125
+      ],
+      "health": {
+        "active_KC": 0.04487924352907089,
+        "active_MBON": 0.4403076171875,
+        "frac_active": 0.028047254808351185,
+        "frac_sat": 0.0007764587232849342,
+        "max_rate": 440.107421875,
+        "nan": false,
+        "settle_delta": 0.03195006979488264
+      },
+      "weights": {
+        "drift_rel_l2": 5.231554133117407,
+        "frac_zero(<1e-3)": 0.004416890188079215,
+        "max_w": 194.72193908691406,
+        "mean_w": 13.672072053364356,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.3444539799120464,
+        "spearman_w_vs_w0": 0.3444539799120464
+      },
+      "error": null,
+      "sec": 31.7
+    },
+    {
+      "id": 6,
+      "source": "hl_round1",
+      "expr": "pre*da*sqrt(w0)/(0.2+pre)",
+      "eta": 2000.0,
+      "decay": 0.02,
+      "sched": "cos",
+      "why": "Combines the two strongest observed mechanisms, with reduced learning rate to compensate for structural scaling.",
+      "score": 0.455078125,
+      "val_acc": [
+        0.779296875,
+        0.5224609375,
+        0.138671875,
+        0.2451171875,
+        0.58984375
+      ],
+      "health": {
+        "active_KC": 0.0367653050753332,
+        "active_MBON": 0.3671162923177083,
+        "frac_active": 0.02782881569895556,
+        "frac_sat": 0.0007758318140999286,
+        "max_rate": 440.12037658691406,
+        "nan": false,
+        "settle_delta": 0.030036276597922254
+      },
+      "weights": {
+        "drift_rel_l2": 3.248983616019912,
+        "frac_zero(<1e-3)": 0.001927370263889112,
+        "max_w": 171.2793426513672,
+        "mean_w": 9.443676981964254,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.5001593563125647,
+        "spearman_w_vs_w0": 0.5001593563125647
+      },
+      "error": null,
+      "sec": 48.3
+    },
+    {
+      "id": 7,
+      "source": "hl_round1",
+      "expr": "pre*tanh(5*da)/(5*(0.2+pre))",
+      "eta": 6000.0,
+      "decay": 0.01,
+      "sched": "cos",
+      "why": "Tests stronger normalized learning while compressing large dopamine errors and retaining cosine annealing.",
+      "score": 0.4443359375,
+      "val_acc": [
+        0.748046875,
+        0.5166015625,
+        0.1591796875,
+        0.2373046875,
+        0.560546875
+      ],
+      "health": {
+        "active_KC": 0.04329037238023952,
+        "active_MBON": 0.45677693684895837,
+        "frac_active": 0.029064214209205203,
+        "frac_sat": 0.0007769024904608372,
+        "max_rate": 440.12518310546875,
+        "nan": false,
+        "settle_delta": 0.037025408695965184
+      },
+      "weights": {
+        "drift_rel_l2": 4.722894367816553,
+        "frac_zero(<1e-3)": 0.00284287113923644,
+        "max_w": 194.608642578125,
+        "mean_w": 12.424973344408144,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.36970300669682576,
+        "spearman_w_vs_w0": 0.36970300669682576
+      },
+      "error": null,
+      "sec": 42.7
+    },
+    {
+      "id": 8,
+      "source": "hl_round1",
+      "expr": "pre*(da-abs(da)*(w-w0)/(w+w0))/(0.2+pre)",
+      "eta": 3000.0,
+      "decay": 0.01,
+      "sched": "const",
+      "why": "Adds weight-dependent negative feedback around initial strengths; tests sustained learning without cosine annealing.",
+      "score": 0.3546875,
+      "val_acc": [
+        0.5009765625,
+        0.4697265625,
+        0.11328125,
+        0.150390625,
+        0.5390625
+      ],
+      "health": {
+        "active_KC": 0.05534960824319104,
+        "active_MBON": 0.36119588216145837,
+        "frac_active": 0.030660219335378214,
+        "frac_sat": 0.000788419305264031,
+        "max_rate": 440.1549987792969,
+        "nan": false,
+        "settle_delta": 0.050062905707161015
+      },
+      "weights": {
+        "drift_rel_l2": 3.8137616180055947,
+        "frac_zero(<1e-3)": 0.12760797288832496,
+        "max_w": 200.0,
+        "mean_w": 8.340513786457706,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.5050994919669511,
+        "spearman_w_vs_w0": 0.5050994919669511
+      },
+      "error": null,
+      "sec": 28.7
+    },
+    {
+      "id": 9,
+      "source": "hl_round2",
+      "expr": "pre*da/(0.5+pre)",
+      "eta": 6000.0,
+      "decay": 0.01,
+      "sched": "cos",
+      "why": "Tests weaker KC saturation after aggressive saturation underperformed, preserving stronger rate differences with the best-performing cosine schedule.",
+      "score": 0.4349609375,
+      "val_acc": [
+        0.7392578125,
+        0.5126953125,
+        0.1337890625,
+        0.251953125,
+        0.537109375
+      ],
+      "health": {
+        "active_KC": 0.06174923338806258,
+        "active_MBON": 0.4818013509114583,
+        "frac_active": 0.02943618267361637,
+        "frac_sat": 0.0007822488283419529,
+        "max_rate": 440.0875244140625,
+        "nan": false,
+        "settle_delta": 0.047440916393886895
+      },
+      "weights": {
+        "drift_rel_l2": 4.132866519533908,
+        "frac_zero(<1e-3)": 0.00672973450474615,
+        "max_w": 192.75604248046875,
+        "mean_w": 10.64936414547557,
+        "min_w": 0.0,
+        "nan": false,
+        "sign_violations": 0,
+        "spearman_w_vs_true_counts": 0.41351808709057986,
+        "spearman_w_vs_w0": 0.41351808709057986
+      },
+      "error": null,
+      "sec": 21.6
+    }
+  ],
+  "selection": "validation split only; test sealed",
+  "eval_protocol": {
+    "n_train": 2048,
+    "epochs": 2,
+    "bs": 128
+  }
+}

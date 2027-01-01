@@ -1,0 +1,188 @@
+{
+  "E_frozen": 15029722,
+  "Ep_trainable": 62261,
+  "args": {
+    "arm": "rule",
+    "backend": "cuda",
+    "bs": 128,
+    "decay": 3.117679170827614e-6,
+    "epochs": 2,
+    "eta": 523.0050659179688,
+    "expr": "(+1.0000)*(pre*da) + (-0.0528)*(pre*us) + (+0.2562)*(pre*post*da) + (+0.0420)*(pre*post*us) + (-0.2143)*(pre*post) + (+0.1446)*(pre) + (+0.5216)*(pre*da*w/(w0+1)) + (+0.3788)*(pre*(us-post))",
+    "init": "counts",
+    "l2log": 0.0010000000474974513,
+    "lr": 0.10000000149011612,
+    "n_train": null,
+    "name": "final_symbolic_rule_cma_s0",
+    "no_test": false,
+    "resume": null,
+    "ro_epochs": 30,
+    "sched": "const",
+    "seed": 0,
+    "sur": 5.0,
+    "task": "symbolic"
+  },
+  "backend": "cuda",
+  "decoder": "fixed Gaussian 96->C per head, frozen MBON z-score",
+  "engine": "rust",
+  "final_eval": {
+    "test": {
+      "acc": [
+        0.541015625,
+        0.49951171875,
+        0.13037109375,
+        0.2060546875,
+        0.578125
+      ],
+      "health": {
+        "active_KC": 0.03598765800053119,
+        "active_MBON": 0.23771158854166666,
+        "frac_active": 0.0262540620897619,
+        "frac_sat": 0.0007747681816624471,
+        "max_rate": 440.2276306152344,
+        "nan": false,
+        "settle_delta": 0.026210481785350258
+      }
+    },
+    "val": {
+      "acc": [
+        0.5185546875,
+        0.4765625,
+        0.109375,
+        0.1943359375,
+        0.55859375
+      ],
+      "health": {
+        "active_KC": 0.03637313326975082,
+        "active_MBON": 0.23912556966145831,
+        "frac_active": 0.02627903279831072,
+        "frac_sat": 0.0007748104452030093,
+        "max_rate": 440.17510986328125,
+        "nan": false,
+        "settle_delta": 0.026641011233283697
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "health": {
+        "active_KC": 0.03200020070745606,
+        "active_MBON": 0.21502685546875,
+        "frac_active": 0.025458965145089045,
+        "frac_sat": 0.0007738736033872143,
+        "max_rate": 440.1636047363281,
+        "nan": false,
+        "settle_delta": 0.024473094765901364
+      },
+      "sec": 42.999531365,
+      "val_acc": [
+        0.482421875,
+        0.4697265625,
+        0.1396484375,
+        0.169921875,
+        0.4619140625
+      ]
+    },
+    {
+      "epoch": 1,
+      "health": {
+        "active_KC": 0.03637313326975082,
+        "active_MBON": 0.23912556966145831,
+        "frac_active": 0.02627903279831072,
+        "frac_sat": 0.0007748104452030093,
+        "max_rate": 440.17510986328125,
+        "nan": false,
+        "settle_delta": 0.026641011233283697
+      },
+      "sec": 46.606435002,
+      "val_acc": [
+        0.5185546875,
+        0.4765625,
+        0.109375,
+        0.1943359375,
+        0.55859375
+      ]
+    }
+  ],
+  "init": "Counts",
+  "init_eval": {
+    "test": {
+      "acc": [
+        0.4775390625,
+        0.4990234375,
+        0.12109375,
+        0.08935546875,
+        0.4912109375
+      ],
+      "health": {
+        "active_KC": 0.035094377776704655,
+        "active_MBON": 0.15575663248697916,
+        "frac_active": 0.026739085525176898,
+        "frac_sat": 0.0007757508089805178,
+        "max_rate": 440.2402038574219,
+        "nan": false,
+        "settle_delta": 0.030731105329999352
+      }
+    },
+    "val": {
+      "acc": [
+        0.4990234375,
+        0.4833984375,
+        0.1357421875,
+        0.0986328125,
+        0.4814453125
+      ],
+      "health": {
+        "active_KC": 0.035348468888835236,
+        "active_MBON": 0.15550740559895834,
+        "frac_active": 0.026758132294123587,
+        "frac_sat": 0.0007757613748656583,
+        "max_rate": 440.18670654296875,
+        "nan": false,
+        "settle_delta": 0.030938242983075372
+      }
+    }
+  },
+  "n_classes": [
+    2,
+    2,
+    8,
+    8,
+    2
+  ],
+  "name": "final_symbolic_rule_cma_s0",
+  "splits": {
+    "test": [
+      5120,
+      7168
+    ],
+    "train": [
+      0,
+      4096
+    ],
+    "val": [
+      4096,
+      5120
+    ]
+  },
+  "tasks": [
+    "xor2",
+    "parity4",
+    "add3x3_mod8",
+    "listops1",
+    "random_table8"
+  ],
+  "wall_s": 155.5,
+  "weights": {
+    "drift_rel_l2": 2.946477785274074,
+    "frac_zero(<1e-3)": 0.0809816739210742,
+    "max_w": 200.0,
+    "mean_w": 6.580775133187515,
+    "min_w": 0.0,
+    "nan": false,
+    "sign_violations": 0,
+    "spearman_w_vs_true_counts": 0.5856558272356203,
+    "spearman_w_vs_w0": 0.5856558272356203
+  }
+}

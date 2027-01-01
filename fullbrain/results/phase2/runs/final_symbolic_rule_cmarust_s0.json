@@ -1,0 +1,188 @@
+{
+  "E_frozen": 15029722,
+  "Ep_trainable": 62261,
+  "args": {
+    "arm": "rule",
+    "backend": "cuda",
+    "bs": 128,
+    "decay": 5.436494575405959e-6,
+    "epochs": 2,
+    "eta": 336.0104675292969,
+    "expr": "(+1.0000)*(pre*da) + (-0.4833)*(pre*us) + (-0.0018)*(pre*post*da) + (+0.2626)*(pre*post*us) + (-0.5153)*(pre*post) + (+0.1580)*(pre) + (+0.1719)*(pre*da*w/(w0+1)) + (+0.2784)*(pre*(us-post))",
+    "init": "counts",
+    "l2log": 0.0010000000474974513,
+    "lr": 0.10000000149011612,
+    "n_train": null,
+    "name": "final_symbolic_rule_cmarust_s0",
+    "no_test": false,
+    "resume": null,
+    "ro_epochs": 30,
+    "sched": "const",
+    "seed": 0,
+    "sur": 5.0,
+    "task": "symbolic"
+  },
+  "backend": "cuda",
+  "decoder": "fixed Gaussian 96->C per head, frozen MBON z-score",
+  "engine": "rust",
+  "final_eval": {
+    "test": {
+      "acc": [
+        0.53125,
+        0.513671875,
+        0.14794921875,
+        0.13525390625,
+        0.54296875
+      ],
+      "health": {
+        "active_KC": 0.035582187439636856,
+        "active_MBON": 0.30663553873697913,
+        "frac_active": 0.026388062167076003,
+        "frac_sat": 0.0007748527087435715,
+        "max_rate": 440.1548843383789,
+        "nan": false,
+        "settle_delta": 0.02622627946058622
+      }
+    },
+    "val": {
+      "acc": [
+        0.5458984375,
+        0.5166015625,
+        0.115234375,
+        0.134765625,
+        0.5458984375
+      ],
+      "health": {
+        "active_KC": 0.03591418473536798,
+        "active_MBON": 0.30867513020833337,
+        "frac_active": 0.0263965043093033,
+        "frac_sat": 0.000774979499365258,
+        "max_rate": 440.10997009277344,
+        "nan": false,
+        "settle_delta": 0.02606614141544654
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "health": {
+        "active_KC": 0.038537152006470926,
+        "active_MBON": 0.2529195149739583,
+        "frac_active": 0.02750077314103535,
+        "frac_sat": 0.0007765362064426316,
+        "max_rate": 440.1135711669922,
+        "nan": false,
+        "settle_delta": 0.03202497180475438
+      },
+      "sec": 53.688514331,
+      "val_acc": [
+        0.576171875,
+        0.5166015625,
+        0.12890625,
+        0.158203125,
+        0.5419921875
+      ]
+    },
+    {
+      "epoch": 1,
+      "health": {
+        "active_KC": 0.03591418473536798,
+        "active_MBON": 0.30867513020833337,
+        "frac_active": 0.0263965043093033,
+        "frac_sat": 0.000774979499365258,
+        "max_rate": 440.10997009277344,
+        "nan": false,
+        "settle_delta": 0.02606614141544654
+      },
+      "sec": 52.058777666,
+      "val_acc": [
+        0.5458984375,
+        0.5166015625,
+        0.115234375,
+        0.134765625,
+        0.5458984375
+      ]
+    }
+  ],
+  "init": "Counts",
+  "init_eval": {
+    "test": {
+      "acc": [
+        0.4775390625,
+        0.4990234375,
+        0.12109375,
+        0.08935546875,
+        0.4912109375
+      ],
+      "health": {
+        "active_KC": 0.035094377776704655,
+        "active_MBON": 0.15575663248697916,
+        "frac_active": 0.026739085525176898,
+        "frac_sat": 0.0007757508089805178,
+        "max_rate": 440.2402038574219,
+        "nan": false,
+        "settle_delta": 0.030731105329999352
+      }
+    },
+    "val": {
+      "acc": [
+        0.4990234375,
+        0.4833984375,
+        0.1357421875,
+        0.0986328125,
+        0.4814453125
+      ],
+      "health": {
+        "active_KC": 0.035348468888835236,
+        "active_MBON": 0.15550740559895834,
+        "frac_active": 0.026758132294123587,
+        "frac_sat": 0.0007757613748656583,
+        "max_rate": 440.18670654296875,
+        "nan": false,
+        "settle_delta": 0.030938242983075372
+      }
+    }
+  },
+  "n_classes": [
+    2,
+    2,
+    8,
+    8,
+    2
+  ],
+  "name": "final_symbolic_rule_cmarust_s0",
+  "splits": {
+    "test": [
+      5120,
+      7168
+    ],
+    "train": [
+      0,
+      4096
+    ],
+    "val": [
+      4096,
+      5120
+    ]
+  },
+  "tasks": [
+    "xor2",
+    "parity4",
+    "add3x3_mod8",
+    "listops1",
+    "random_table8"
+  ],
+  "wall_s": 184.6,
+  "weights": {
+    "drift_rel_l2": 2.7778258202246833,
+    "frac_zero(<1e-3)": 0.09837619055267342,
+    "max_w": 200.0,
+    "mean_w": 6.425207431005385,
+    "min_w": 0.0,
+    "nan": false,
+    "sign_violations": 0,
+    "spearman_w_vs_true_counts": 0.6023957305004201,
+    "spearman_w_vs_w0": 0.6023957305004201
+  }
+}

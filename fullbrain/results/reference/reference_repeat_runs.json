@@ -1,0 +1,40 @@
+{
+ "final_symbolic_rule_cma_s0": {
+  "final_eval_acc": {
+   "val": [
+    0.59765625,
+    0.4833984375,
+    0.140625,
+    0.1064453125,
+    0.55078125
+   ],
+   "test": [
+    0.61328125,
+    0.49658203125,
+    0.15380859375,
+    0.11181640625,
+    0.564453125
+   ]
+  },
+  "note": "second run of the reference implementation with identical arguments and seeds"
+ },
+ "final_symbolic_rule_hl_s0": {
+  "final_eval_acc": {
+   "val": [
+    0.841796875,
+    0.5087890625,
+    0.185546875,
+    0.2451171875,
+    0.568359375
+   ],
+   "test": [
+    0.86279296875,
+    0.51708984375,
+    0.185546875,
+    0.23876953125,
+    0.58349609375
+   ]
+  },
+  "note": "second run of the reference implementation with identical arguments and seeds"
+ }
+}
