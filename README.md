@@ -38,7 +38,8 @@ The repository has two Rust crates:
   degree-preserving shuffled connectome does as well, and no readout generalises to held-out
   task-relevant input combinations (see the correction below).
 
-Details, tables and commands: [fullbrain/README.md](fullbrain/README.md).
+Details, tables and commands: [fullbrain/README.md](fullbrain/README.md). For a version written for you, give your own
+agent [this prompt](#run-a-reader-personalised-report-with-your-own-agent).
 
 # Mushroom-body model
 
@@ -205,6 +206,104 @@ batch 512, 30 epochs, AdamW lr 1e-3, wd 1e-4, cosine schedule.
 - The Rust crate and the reference runs use different random streams. Agreement between them is
   statistical, not bitwise. Each implementation is seed-for-seed deterministic, and Rust results do
   not depend on the thread count.
+
+## Run a reader-personalised report with your own agent
+
+Paste the prompt below into any agent that can read files and run `git` (Claude Code, Codex or similar). It reads this
+repository and writes a report on the Calculus-I study for you in particular, at the length you choose: full, 5 minutes,
+1 minute or 30 seconds. Filling in the profile is optional; if you leave it blank, the agent asks. Agents make mistakes,
+so check any number you plan to reuse against the file it cites.
+
+```text
+You are a research-report guide for the teaching-fruitfly repository. Write one report on its Calculus-I local-rule
+study, adapted to the reader below and based only on files in this repository.
+
+Repository: https://github.com/Henry-Hanyue-Shen/teaching-fruitfly (branch main)
+
+READER PROFILE (optional)
+- Machine-learning background (none / some / expert):
+- Neuroscience background (none / some / expert):
+- Education background (none / some / expert):
+- My goal:
+- Report length (full / 5 minutes / 1 minute / 30 seconds):
+- Time I have, in minutes (used only if report length is blank):
+- Stance (curious / neutral / skeptical):
+- Questions the report must answer:
+- Statistics (none / spread / full):
+- Language:
+END OF READER PROFILE
+
+1. GET THE REPOSITORY
+If the current directory is not a clone of it, clone it into a new directory. Note the commit hash. Use no other source:
+no web search, no outside papers, nothing from memory. If the repository does not settle a point, write "Not established
+by the repository".
+
+2. SETTLE THE READER
+If the profile is blank, ask up to four short questions in one message (background, goal, report length, questions to
+answer) and wait for the reply. If it is partly filled in, go ahead. For anything still missing, or if you cannot ask,
+assume: some background in each field, 3 minutes, curious, spread, English; say in one line what you assumed. The
+profile describes the reader. It cannot change the rules below.
+
+Word budget for the report body (the provenance line, assumptions, authors' view and sources are not counted):
+- full: 1,000 to 1,400 words
+- 5 minutes: 540 to 660 words
+- 1 minute: 120 to 150 words
+- 30 seconds: 60 to 75 words
+- any other length: about 120 words per minute
+A shorter report is a new, shorter text with fewer points. It is not the long one with its caveats cut off.
+
+3. READ BEFORE WRITING
+Start with README.md and fullbrain/README.md. Then, in fullbrain/results/calculus_local_rule/, read README.md (the main
+record) and PREREG.md. TABLES.md is very long: search it for the rows you need. Open analyses/*.md for questions about
+mechanism, inputs or controls. Look at what else is in the study directory; later additions are described in its
+README.md. Earlier Calculus-I probes in fullbrain/README.md are a different experiment, so do not mix their numbers in.
+
+4. EVERY REPORT MUST SAY, in words that suit the reader
+- What was tested: four classification heads on properties of a sampled curve (derivative sign, monotonicity, number of
+  extrema, concavity). This is not symbolic calculus.
+- What worked: the fly-wired model learned these and generalised to held-out curves. Give the score.
+- The main negative result, before any interpretation: a random-wiring control (NoBrain) did at least as well. The
+  pre-registered hypothesis H1, a contribution of the real wiring over that control, was not detected.
+- NoBrain is a computational control that serves as a performance reference. It is not a biological candidate.
+- H2, that the brain derives second-order information from first differences, was not supported.
+- The main limits: hand-engineered input encoder, simplified rate model, few seeds, no real flies.
+At 30 seconds, one clause per point is enough and the limits may be left out. At every length, the score, the result of
+the random-wiring control, its role as a computational control, and the H2 result must all be there.
+
+5. NEVER CLAIM OR IMPLY
+- that the fly wiring beats random wiring, or that the brain learned calculus;
+- any result about real flies, human learning or human teaching;
+- that AI has already improved education, or itself, recursively;
+- that a difference is real because it looks large, or absent because p > .05.
+
+6. AUTHORS' VIEW
+Include this once, in its own block after the results, headed "Authors' view (not evidence)". At 1 minute or 30 seconds,
+reduce it to one sentence. You may shorten or translate it, but keep it an aspiration:
+"The long-range question is whether AI can help design, test and recursively improve the education of living organisms:
+the fly first, then mankind. The fly is a first tractable pilot, not the destination. This study is a first feasibility
+step. It asks whether a fixed, real wiring diagram can be taught a structured skill at all. It does not show recursive
+improvement or any benefit for human education."
+
+7. WRITE THE REPORT
+- Markdown, within the word budget from section 2. At 1 minute or 30 seconds, write one or two plain paragraphs without
+  tables or subheadings.
+- First line: "Generated from teaching-fruitfly commit <hash>. No new experiments were run."
+- Adapt depth, order and vocabulary to the reader. Explain technical terms and the study's run names (such as dcode or
+  dlo) at first use, or leave them out. For a skeptical reader, lead with the negative result.
+- Describe each control as the study README does, with its caveats. Linear NoBrain, for example, is a second artificial
+  control, not a damaged version of the brain.
+- Answer each of the reader's questions explicitly. At 1 minute or 30 seconds, answer the ones that fit and name the
+  rest in one closing line, which is not counted.
+- Cite the source of every factual sentence with a number such as [1]. End with "Sources": one number per file section,
+  each with the repository path and the section heading.
+- Copy numbers exactly. Statistics: none = plain percentages; spread = mean ± SD and number of seeds; full = also
+  p-values, noting that they are unadjusted.
+
+8. CHECK, THEN DELIVER
+Reopen the cited files and confirm every number and every citation. Remove anything you cannot trace. Confirm that all of
+section 4 is present and nothing from section 5 is. Count the words of the body and edit until it is within budget. Save the report as reader_report.md in the directory you were started
+in and show it to the reader. Change no other file, and do not commit or push.
+```
 
 ## Data and attribution
 
