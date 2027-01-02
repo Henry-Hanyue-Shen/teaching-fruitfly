@@ -174,6 +174,11 @@ Key Welch tests (OOD, pp, left − right):
 | **H7** local MBON homeostasis | **No gain** (81.8 ± 4.7 vs 84.5). |
 | Brain-derived concavity vs linear on the curriculum | **Not supported** (+6.0, p = .36). The balanced-port variant B_fullB_dlo (selected from a single-seed screen) regresses as predicted: 87.6 ± 0.6 OOD, concavity equal to the linear control (+0.2, p = .97). |
 
+**Later follow-up (H8, pre-registered separately): four times longer curriculum training.** The gap to NoBrain is **not shown
+to narrow**: −2.8 pp at 32 epochs with `dcode` (p = .001) and −3.5 pp with `d1code` (p = .003). On concavity from first
+differences the 32-epoch brain is above the linear control (79.1 vs 69.2, p = .014, a narrow pass), but NoBrain is higher
+still (85.9), so this is not an advantage of the wiring. Details: [longer_training/](longer_training/).
+
 ## Mechanism and supporting analyses
 
 All on train/val/valood only; no sealed split was used.
@@ -222,8 +227,9 @@ All on train/val/valood only; no sealed split was used.
 
 ## Next steps (ranked)
 
-1. **Curriculum × brain.** Longer training: NoBrain concavity rose to 84.5 at 32 epochs on selection splits; check
-   whether the brain closes the gap.
+1. **Curriculum × brain.** Done for one setting: 32 epochs do not detectably narrow the gap
+   ([longer_training/](longer_training/)). Still open: a retuned or warmed-up learning rate for the brain, whose weights
+   move far in the first epoch ([learning_trace/](learning_trace/)).
 2. **Revive the silent α′β′/MBON compartments with a local rule.** MBON-bias homeostasis was not enough; try KC-side
    intrinsic gain or dopamine-gated plasticity, selected on the val splits.
 3. **A wiring-only NoBrain** (same claw and degree distributions, random partners) to separate "structure" from
@@ -241,6 +247,7 @@ All on train/val/valood only; no sealed split was used.
 | `ckpt/` | learned KC→MBON weights `w`, initial weights `w0`, plastic edge indices `ek`/`em`, MBON bias and the fixed decoder of every final run (`.npz`, 92 files) |
 | `memory/` | H4 delay-period probes (full and mb_only at initialisation; trained A_full_s3) |
 | `analyses/` | connectome coverage, mechanism, d1-only search, front-end feasibility and code audit reports, with their compact data |
+| `longer_training/` | the 32-epoch follow-up: pre-registration, results, run files and analysis |
 | `learning_trace/` | per-epoch traces of the curriculum arms: summary, per-epoch table, observer code and schema |
 | `code/` | the study code and the command of every run ([COMMANDS.md](code/COMMANDS.md)) |
 

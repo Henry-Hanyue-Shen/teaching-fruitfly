@@ -28,8 +28,9 @@ The repository has two Rust crates:
 - **With a hand-engineered difference encoder, the brain learns Calculus-I heads and generalises OOD, but wiring-free
   random expansion does as well or better.** A pre-registered study with the local `pre*da` rule and a fixed decoder
   reaches 84.5 ± 3.5% OOD (91.2 ± 1.3% with a diverse curriculum). A wiring-free random-expansion control reaches
-  88.4 ± 0.6% (94.1 ± 0.5%): a connectome contribution is not detected. The real brain does beat MB-only, shuffled and
-  linear controls, and it does not derive second-order information on its own
+  88.4 ± 0.6% (94.1 ± 0.5%): a connectome contribution is not detected, and four times longer training does not
+  detectably narrow the gap. The real brain does beat MB-only, shuffled and linear controls overall. The claim that it
+  derives second-order information on its own is not supported
   ([results](fullbrain/results/calculus_local_rule/)).
 - **The rate-trained weights do not transfer to the spiking model.** Predictions collapse to
   constant classes; the rate → spiking reduction and the input interface are mismatched.
@@ -265,7 +266,8 @@ README.md. Earlier Calculus-I probes in fullbrain/README.md are a different expe
 - The main negative result, before any interpretation: a random-wiring control (NoBrain) did at least as well. The
   pre-registered hypothesis H1, a contribution of the real wiring over that control, was not detected.
 - NoBrain is a computational control that serves as a performance reference. It is not a biological candidate.
-- H2, that the brain derives second-order information from first differences, was not supported.
+- H2, that the brain derives second-order information from first differences, was not supported in the main study. If you
+  mention the later 32-epoch follow-up, give its caveats too.
 - The main limits: hand-engineered input encoder, simplified rate model, few seeds, no real flies.
 At 30 seconds, one clause per point is enough and the limits may be left out. At every length, the score, the result of
 the random-wiring control, its role as a computational control, and the H2 result must all be there.

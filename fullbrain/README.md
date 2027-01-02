@@ -178,6 +178,8 @@ Sealed-test OOD mean (family, parameter, composition) over the four heads:
 - **The claim that the brain derives second-order information is not supported**: with first differences only, concavity fails OOD for every
   arm. The diverse curriculum restores part of it (61.6 → 74.7), but not significantly above a linear readout on the
   same input (68.7, p = .36).
+- **Four times longer training does not detectably narrow the gap to NoBrain** (−2.8 pp with `dcode`, −3.5 pp with first
+  differences only; [follow-up](results/calculus_local_rule/longer_training/)).
 - The differencing itself stays in the encoder; the model's own olfactory and visual front ends cannot supply it.
 
 ### 5. Spiking validation: the rate-trained weights do not transfer
