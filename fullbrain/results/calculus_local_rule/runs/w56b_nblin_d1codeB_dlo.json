@@ -1,0 +1,312 @@
+{
+ "name": "w56b_nblin_d1codeB_dlo",
+ "args": {
+  "arm": "rule",
+  "prog": "d1codeB",
+  "qprog": "",
+  "cue": false,
+  "heads": "main4",
+  "S": 10,
+  "R": 5,
+  "pool": "mean",
+  "norm": "global",
+  "variant": "nobrain_linear",
+  "init": "counts",
+  "seed": 0,
+  "expr": "pre*da",
+  "eta": 4000.0,
+  "decay": 0.0,
+  "sched": "cos",
+  "epochs": 8,
+  "bs": 128,
+  "p2": "none",
+  "eta_b": 0.0,
+  "eta_h": 0.0,
+  "target": 10.0,
+  "bmax": 10.0,
+  "readouts": false,
+  "ro_epochs": 100,
+  "final": false,
+  "eval_every": 0,
+  "kc_active": 0.14,
+  "diet": "dlo",
+  "name": "w56b_nblin_d1codeB_dlo"
+ },
+ "tasks": [
+  "derivative_sign",
+  "monotonicity",
+  "extrema_0_1_2plus",
+  "concavity_sign"
+ ],
+ "topology_before": {
+  "nobrain_sha256": "f53522735f080ed80c1051c3a56399bf162349febcf4f21f6c3b0f762215291f",
+  "nobrain_struct_sha256": "05c626452c1644bda62b89b150266525f6d6e175f90e47e3446850ea0e753a33",
+  "n_edges_plastic": 65760
+ },
+ "trainable": {
+  "KC->MBON": 65760,
+  "MBON_bias": 0
+ },
+ "init_eval": {
+  "val": {
+   "acc": [
+    0.15625,
+    0.2682291865348816,
+    0.4375,
+    0.2786458432674408
+   ],
+   "mean": 0.2851562574505806,
+   "health": {
+    "frac_active": NaN,
+    "active_KC": 0.21970374137163162,
+    "active_MBON_t": 0.6693929135799408,
+    "frac_active_MBON_any": 1.0,
+    "nan": 0.0,
+    "max_rate": 60.17093086242676
+   },
+   "mbon_sd_active": 1.0
+  },
+  "valood": {
+   "acc": [
+    0.2096354216337204,
+    0.4036458432674408,
+    0.3776041865348816,
+    0.3203125
+   ],
+   "mean": 0.3277994878590107,
+   "health": {
+    "frac_active": NaN,
+    "active_KC": 0.22196480631828308,
+    "active_MBON_t": 0.7605387568473816,
+    "frac_active_MBON_any": 1.0,
+    "nan": 0.0,
+    "max_rate": 59.69518280029297
+   },
+   "mbon_sd_active": 1.0
+  }
+ },
+ "history": [
+  {
+   "epoch": 0,
+   "train_loss": 9.314437369350344,
+   "sec": 2.0
+  },
+  {
+   "epoch": 1,
+   "train_loss": 5.619554698660674,
+   "sec": 2.0
+  },
+  {
+   "epoch": 2,
+   "train_loss": 4.921191217487224,
+   "sec": 2.0
+  },
+  {
+   "epoch": 3,
+   "train_loss": 2.951751626784244,
+   "sec": 1.9
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.58215098939642,
+   "sec": 2.0
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.9746012625958732,
+   "sec": 2.0
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4019737270330855,
+   "sec": 1.9
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.3542831616456776,
+   "val_acc": [
+    0.921875,
+    1.0,
+    0.6666666865348816,
+    0.9088541865348816
+   ],
+   "val_mean": 0.8743489682674408,
+   "valood_acc": [
+    0.9427083730697632,
+    0.9856771230697632,
+    0.4466145932674408,
+    0.8125
+   ],
+   "valood_mean": 0.7968750223517418,
+   "health": {
+    "frac_active": NaN,
+    "active_KC": 0.21970374137163162,
+    "active_MBON_t": 0.9840393364429474,
+    "frac_active_MBON_any": 1.0,
+    "nan": 0.0,
+    "max_rate": 305.8831024169922
+   },
+   "bias_mean": 0.0,
+   "bias_absmax": 0.0,
+   "sec": 2.3
+  }
+ ],
+ "final_eval": {
+  "val": {
+   "acc": [
+    0.921875,
+    1.0,
+    0.6666666865348816,
+    0.9088541865348816
+   ],
+   "mean": 0.8743489682674408,
+   "health": {
+    "frac_active": NaN,
+    "active_KC": 0.21970374137163162,
+    "active_MBON_t": 0.9840393364429474,
+    "frac_active_MBON_any": 1.0,
+    "nan": 0.0,
+    "max_rate": 305.8831024169922
+   },
+   "mbon_sd_active": 1.0
+  },
+  "valood": {
+   "acc": [
+    0.9427083730697632,
+    0.9856771230697632,
+    0.4466145932674408,
+    0.8125
+   ],
+   "mean": 0.7968750223517418,
+   "health": {
+    "frac_active": NaN,
+    "active_KC": 0.22196480631828308,
+    "active_MBON_t": 0.9864197075366974,
+    "frac_active_MBON_any": 1.0,
+    "nan": 0.0,
+    "max_rate": 303.6089324951172
+   },
+   "mbon_sd_active": 1.0
+  }
+ },
+ "calib": {
+  "gm": 0.11399350315332413,
+  "kc_mean_active_rate": 85.75566101074219,
+  "kc_frac_active": 0.21750113368034363,
+  "mbon_frac_active": 0.6572672724723816,
+  "mbon_mean": 23.189334869384766
+ },
+ "topology_after": {
+  "nobrain_sha256": "f53522735f080ed80c1051c3a56399bf162349febcf4f21f6c3b0f762215291f",
+  "nobrain_struct_sha256": "05c626452c1644bda62b89b150266525f6d6e175f90e47e3446850ea0e753a33",
+  "n_edges_plastic": 65760
+ },
+ "weights": {
+  "drift_rel_l2": 2.52325177192688,
+  "min": 0.0,
+  "max": 152.06765747070312,
+  "sign_violations": 0,
+  "nan": false,
+  "n_zero": 65,
+  "n_plastic": 65760,
+  "bias": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "wall_s": 20.9
+}

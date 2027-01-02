@@ -1,0 +1,173 @@
+{
+ "name": "full_A_full_s3",
+ "variant": "full",
+ "ckpt": "ckpt/A_full_s3.npz",
+ "bins_ms": [
+  100,
+  200,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800
+ ],
+ "stim_off_after_bin": 3,
+ "bins": [
+  {
+   "bin": 0,
+   "stim": true,
+   "mbon_mean_hz": 105.06198120117188,
+   "kc_mean_hz": 4.2855024337768555,
+   "kc_frac_active": 0.3522355556488037,
+   "mbon_frac_active": 0.7724066972732544,
+   "probe_MBON": [
+    90.4,
+    99.0,
+    92.4,
+    98.2
+   ],
+   "probe_KC": [
+    96.6,
+    100.0,
+    99.0,
+    99.7
+   ]
+  },
+  {
+   "bin": 1,
+   "stim": true,
+   "mbon_mean_hz": 132.5342559814453,
+   "kc_mean_hz": 4.387980937957764,
+   "kc_frac_active": 0.1695067584514618,
+   "mbon_frac_active": 0.6593831181526184,
+   "probe_MBON": [
+    93.2,
+    99.5,
+    95.1,
+    96.9
+   ],
+   "probe_KC": [
+    96.4,
+    100.0,
+    99.2,
+    99.5
+   ]
+  },
+  {
+   "bin": 2,
+   "stim": true,
+   "mbon_mean_hz": 133.21112060546875,
+   "kc_mean_hz": 4.408479690551758,
+   "kc_frac_active": 0.15945780277252197,
+   "mbon_frac_active": 0.6292860507965088,
+   "probe_MBON": [
+    92.2,
+    100.0,
+    95.1,
+    96.6
+   ],
+   "probe_KC": [
+    96.9,
+    100.0,
+    98.7,
+    99.5
+   ]
+  },
+  {
+   "bin": 3,
+   "stim": true,
+   "mbon_mean_hz": 133.2220916748047,
+   "kc_mean_hz": 4.397738933563232,
+   "kc_frac_active": 0.1578395664691925,
+   "mbon_frac_active": 0.6280924677848816,
+   "probe_MBON": [
+    91.7,
+    100.0,
+    95.1,
+    96.9
+   ],
+   "probe_KC": [
+    96.6,
+    100.0,
+    99.0,
+    99.2
+   ]
+  },
+  {
+   "bin": 4,
+   "stim": false,
+   "mbon_mean_hz": 59.93063735961914,
+   "kc_mean_hz": 0.6968851685523987,
+   "kc_frac_active": 0.140900656580925,
+   "mbon_frac_active": 0.6297607421875,
+   "probe_MBON": [
+    90.1,
+    99.2,
+    93.8,
+    96.1
+   ],
+   "probe_KC": [
+    96.4,
+    100.0,
+    99.0,
+    99.5
+   ]
+  },
+  {
+   "bin": 5,
+   "stim": false,
+   "mbon_mean_hz": 13.327314376831055,
+   "kc_mean_hz": 0.0026334032882004976,
+   "kc_frac_active": 0.0,
+   "mbon_frac_active": 0.3678520917892456,
+   "probe_MBON": [
+    89.1,
+    99.2,
+    91.1,
+    95.6
+   ],
+   "probe_KC": [
+    96.6,
+    100.0,
+    99.5,
+    99.7
+   ]
+  },
+  {
+   "bin": 6,
+   "stim": false,
+   "mbon_mean_hz": 11.361576080322266,
+   "kc_mean_hz": 9.948704246198758e-06,
+   "kc_frac_active": 0.0,
+   "mbon_frac_active": 0.1955837607383728,
+   "probe_MBON": [
+    86.5,
+    98.2,
+    91.7,
+    88.3
+   ],
+   "probe_KC": [
+    91.1,
+    99.5,
+    91.4,
+    96.1
+   ]
+  },
+  {
+   "bin": 7,
+   "stim": false,
+   "mbon_mean_hz": 10.05245590209961,
+   "kc_mean_hz": 3.746760768308377e-08,
+   "kc_frac_active": 0.0,
+   "mbon_frac_active": 0.1875,
+   "probe_MBON": [
+    68.2,
+    77.3,
+    76.6,
+    73.7
+   ],
+   "probe_KC": null
+  }
+ ]
+}

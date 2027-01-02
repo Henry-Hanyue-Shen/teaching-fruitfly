@@ -1,0 +1,794 @@
+{
+  "A_full_s3": {
+    "val": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.025302260854128625,
+            "fraction_flat": 0.7048082775410834,
+            "mean_rate_Hz": 0.7984959707897441
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 4.259814612868048e-06,
+            "fraction_flat": 0.9989094874591058,
+            "mean_rate_Hz": 7.162181674413077e-05
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.0005737994350282486,
+            "fraction_flat": 0.976271186440678,
+            "mean_rate_Hz": 0.010996883609042751
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.08215140570275621,
+            "fraction_flat": 0.353129282777524,
+            "mean_rate_Hz": 2.8338190742587317
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 2.70217036207517e-06
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 17,
+          "KCab-p": 4,
+          "KCapbp": 30,
+          "KCg-d": 2,
+          "KCg-m": 15,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.11988676709271658,
+            "fraction_flat": 0.371880706025563,
+            "mean_rate_Hz": 2.764187793072956
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0024848918575063614,
+            "fraction_flat": 0.965103598691385,
+            "mean_rate_Hz": 0.012459467138173563
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.006108757062146893,
+            "fraction_flat": 0.9491525423728814,
+            "mean_rate_Hz": 0.1162692091217275
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.28415990939546215,
+            "fraction_flat": 0.10004568296025583,
+            "mean_rate_Hz": 8.315003793967465
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.06927083333333334,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 1.2128445293288679
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 2,
+          "KCapbp": 18,
+          "KCg-d": 1,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    },
+    "valood": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.029120542960032463,
+            "fraction_flat": 0.7808886183810103,
+            "mean_rate_Hz": 0.9114597132178652
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 6.702391045477467e-07
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.0006841454802259887,
+            "fraction_flat": 0.9898305084745763,
+            "mean_rate_Hz": 0.014827681117622697
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.09302073816049947,
+            "fraction_flat": 0.44860666971219737,
+            "mean_rate_Hz": 3.2366789961949918
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 2.3346549520889917e-06
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 19,
+          "KCab-p": 4,
+          "KCapbp": 30,
+          "KCg-d": 2,
+          "KCg-m": 16,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.10979898939947251,
+            "fraction_flat": 0.44735240413877053,
+            "mean_rate_Hz": 2.829414865920227
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0012893038894947293,
+            "fraction_flat": 0.9858233369683751,
+            "mean_rate_Hz": 0.007344830696501842
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.005901306497175142,
+            "fraction_flat": 0.9661016949152542,
+            "mean_rate_Hz": 0.1150359891078798
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.2842295045302269,
+            "fraction_flat": 0.1315669255367748,
+            "mean_rate_Hz": 8.867140865969706
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.022395833333333334,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.16480511627160013
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 3,
+          "KCapbp": 20,
+          "KCg-d": 2,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    }
+  },
+  "A_full_s4": {
+    "val": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.025302260854128625,
+            "fraction_flat": 0.7048082775410834,
+            "mean_rate_Hz": 0.7984959300391381
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 4.259814612868048e-06,
+            "fraction_flat": 0.9989094874591058,
+            "mean_rate_Hz": 7.162181674413077e-05
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.0005737994350282486,
+            "fraction_flat": 0.976271186440678,
+            "mean_rate_Hz": 0.010996883508017929
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.08215140570275621,
+            "fraction_flat": 0.353129282777524,
+            "mean_rate_Hz": 2.833818926154936
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 2.70217036207517e-06
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 17,
+          "KCab-p": 4,
+          "KCapbp": 30,
+          "KCg-d": 2,
+          "KCg-m": 15,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.0956781611381619,
+            "fraction_flat": 0.4254412659768716,
+            "mean_rate_Hz": 2.5769820751186416
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0007113890403489641,
+            "fraction_flat": 0.9869138495092693,
+            "mean_rate_Hz": 0.004385045212542862
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.0049788135593220335,
+            "fraction_flat": 0.9627118644067797,
+            "mean_rate_Hz": 0.09081385647562348
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.23194928239683266,
+            "fraction_flat": 0.12517131110095933,
+            "mean_rate_Hz": 7.285374836359255
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0265625,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.740136654737095
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 2,
+          "KCab-p": 3,
+          "KCapbp": 20,
+          "KCg-d": 1,
+          "KCg-m": 2,
+          "KCg-other": 0
+        }
+      }
+    },
+    "valood": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.029120542960032463,
+            "fraction_flat": 0.7808886183810103,
+            "mean_rate_Hz": 0.9114597257339885
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 6.702390199128344e-07
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.0006841454802259887,
+            "fraction_flat": 0.9898305084745763,
+            "mean_rate_Hz": 0.014827681117622697
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.09302073816049947,
+            "fraction_flat": 0.44860666971219737,
+            "mean_rate_Hz": 3.236678981350168
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 2.3346549520889917e-06
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 19,
+          "KCab-p": 4,
+          "KCapbp": 30,
+          "KCg-d": 2,
+          "KCg-m": 16,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.09538255731385677,
+            "fraction_flat": 0.4930006086427267,
+            "mean_rate_Hz": 2.7335744907875066
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.0004558001635768811,
+            "fraction_flat": 0.9945474372955289,
+            "mean_rate_Hz": 0.0030603376339907074
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.00479784604519774,
+            "fraction_flat": 0.9728813559322034,
+            "mean_rate_Hz": 0.09712066650548476
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.24343247963301357,
+            "fraction_flat": 0.16537231612608497,
+            "mean_rate_Hz": 8.034204423673884
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.0026041666666666665,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.006292335611457626
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 3,
+          "KCab-p": 3,
+          "KCapbp": 20,
+          "KCg-d": 1,
+          "KCg-m": 2,
+          "KCg-other": 0
+        }
+      }
+    }
+  },
+  "A_mb_s1": {
+    "val": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4218504323899371,
+            "fraction_flat": 0.023128423615337797,
+            "mean_rate_Hz": 17.156841683067388
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.02634269356597601,
+            "fraction_flat": 0.7557251908396947,
+            "mean_rate_Hz": 0.6615515508418494
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.014976165254237289,
+            "fraction_flat": 0.9457627118644067,
+            "mean_rate_Hz": 0.5460750733344358
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.4747256643063804,
+            "fraction_flat": 0.026496116948378255,
+            "mean_rate_Hz": 21.30744938726306
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.010416666666666666,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.1500355962043007
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 3,
+          "KCapbp": 28,
+          "KCg-d": 2,
+          "KCg-m": 10,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.403997704909718,
+            "fraction_flat": 0.0310407790626902,
+            "mean_rate_Hz": 16.47512234942361
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.024783601417666303,
+            "fraction_flat": 0.7677208287895311,
+            "mean_rate_Hz": 0.626797052642472
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.014486228813559323,
+            "fraction_flat": 0.9457627118644067,
+            "mean_rate_Hz": 0.5188224673647391
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.46674899116796104,
+            "fraction_flat": 0.026496116948378255,
+            "mean_rate_Hz": 20.9260316897846
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.03854166666666667,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.6708870412316174
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 0,
+          "KCapbp": 9,
+          "KCg-d": 0,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    },
+    "valood": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4830007988435788,
+            "fraction_flat": 0.0310407790626902,
+            "mean_rate_Hz": 20.052053848506162
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.03151552844420211,
+            "fraction_flat": 0.8146128680479825,
+            "mean_rate_Hz": 0.7980178492437433
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.017589159604519775,
+            "fraction_flat": 0.9491525423728814,
+            "mean_rate_Hz": 0.670701327959686
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.5380709180371555,
+            "fraction_flat": 0.03471904979442668,
+            "mean_rate_Hz": 24.74453241799231
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.018489583333333334,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.2601441910956055
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 1,
+          "KCab-p": 3,
+          "KCapbp": 27,
+          "KCg-d": 2,
+          "KCg-m": 10,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4647835197301684,
+            "fraction_flat": 0.04503956177723676,
+            "mean_rate_Hz": 19.31526994463711
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.03013960832424573,
+            "fraction_flat": 0.822246455834242,
+            "mean_rate_Hz": 0.76319183520145
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.017372881355932204,
+            "fraction_flat": 0.9491525423728814,
+            "mean_rate_Hz": 0.6490924267837578
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.530551669331506,
+            "fraction_flat": 0.036089538602101415,
+            "mean_rate_Hz": 24.35270529767169
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.051041666666666666,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.9164484876363228
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 1,
+          "KCapbp": 9,
+          "KCg-d": 0,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    }
+  },
+  "A_mb_s2": {
+    "val": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4218504323899371,
+            "fraction_flat": 0.023128423615337797,
+            "mean_rate_Hz": 17.156841683067388
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.02634269356597601,
+            "fraction_flat": 0.7557251908396947,
+            "mean_rate_Hz": 0.6615515508418494
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.014976165254237289,
+            "fraction_flat": 0.9457627118644067,
+            "mean_rate_Hz": 0.5460750733344358
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.4747256643063804,
+            "fraction_flat": 0.026496116948378255,
+            "mean_rate_Hz": 21.30744938726306
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.010416666666666666,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.1500355962043007
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 3,
+          "KCapbp": 28,
+          "KCg-d": 2,
+          "KCg-m": 10,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.40961972509636846,
+            "fraction_flat": 0.029214850882531954,
+            "mean_rate_Hz": 16.712550373955267
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.026828312431842968,
+            "fraction_flat": 0.7513631406761178,
+            "mean_rate_Hz": 0.6854693677421267
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.014746645480225988,
+            "fraction_flat": 0.9457627118644067,
+            "mean_rate_Hz": 0.5293295233255242
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.4679196170245165,
+            "fraction_flat": 0.027866605756052994,
+            "mean_rate_Hz": 20.969722235643427
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.07005208333333333,
+            "fraction_flat": 0.4,
+            "mean_rate_Hz": 1.1826152172250053
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 0,
+          "KCapbp": 5,
+          "KCg-d": 0,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    },
+    "valood": {
+      "init": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4830007988435788,
+            "fraction_flat": 0.0310407790626902,
+            "mean_rate_Hz": 20.052053848506162
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.03151552844420211,
+            "fraction_flat": 0.8146128680479825,
+            "mean_rate_Hz": 0.7980178492437433
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.017589159604519775,
+            "fraction_flat": 0.9491525423728814,
+            "mean_rate_Hz": 0.670701327959686
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.5380709180371555,
+            "fraction_flat": 0.03471904979442668,
+            "mean_rate_Hz": 24.74453241799231
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.018489583333333334,
+            "fraction_flat": 0.6,
+            "mean_rate_Hz": 0.2601441910956055
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 1,
+          "KCab-p": 3,
+          "KCapbp": 27,
+          "KCg-d": 2,
+          "KCg-m": 10,
+          "KCg-other": 0
+        }
+      },
+      "trained": {
+        "KC_groups": {
+          "KCab": {
+            "n": 1643,
+            "fraction_active": 0.4717789485696896,
+            "fraction_flat": 0.0426049908703591,
+            "mean_rate_Hz": 19.606868446960085
+          },
+          "KCab-p": {
+            "n": 128,
+            "fraction_active": 0.0,
+            "fraction_flat": 1.0,
+            "mean_rate_Hz": 0.0
+          },
+          "KCapbp": {
+            "n": 917,
+            "fraction_active": 0.03235755179934569,
+            "fraction_flat": 0.8080697928026173,
+            "mean_rate_Hz": 0.8323417568828312
+          },
+          "KCg-d": {
+            "n": 295,
+            "fraction_active": 0.017355225988700564,
+            "fraction_flat": 0.9491525423728814,
+            "mean_rate_Hz": 0.6531580795239299
+          },
+          "KCg-m": {
+            "n": 2189,
+            "fraction_active": 0.5314445094792143,
+            "fraction_flat": 0.03563270899954317,
+            "mean_rate_Hz": 24.417379149488294
+          },
+          "KCg-other": {
+            "n": 5,
+            "fraction_active": 0.08723958333333333,
+            "fraction_flat": 0.4,
+            "mean_rate_Hz": 1.5186564963310958
+          }
+        },
+        "flat_MBONs_by_dominant_KC_group": {
+          "KCab": 0,
+          "KCab-p": 0,
+          "KCapbp": 5,
+          "KCg-d": 0,
+          "KCg-m": 0,
+          "KCg-other": 0
+        }
+      }
+    }
+  }
+}

@@ -151,6 +151,34 @@ classifiers of a static population code, not calculus: no derivative rules, limi
 learned. (Reference values: HL rule 67.8 / 52.4 / 42.8 / 51.2; input readout
 86.7 / 70.4 / 66.6 / 65.4.)
 
+### 4b. Calculus-I with a difference encoder: the brain learns and generalises, random wiring does better
+
+A later pre-registered study ([results/calculus_local_rule/](results/calculus_local_rule/)) trains the same
+62,261 KC→MBON magnitudes with the local `pre*da` rule and a never-trained decoder, now with a hand-engineered
+sensory encoder that supplies first and second spatial differences of the curve (`dcode`), 8 epochs and 2–5 seeds
+per arm. It uses the Python/PyTorch study code on top of the reference GPU implementation, not this crate.
+Sealed-test OOD mean (family, parameter, composition) over the four heads:
+
+| arm | n | OOD % |
+|---|---:|---:|
+| full brain, `dcode` | 5 | 84.5 ± 3.5 |
+| full brain, `dcode` + diverse training curriculum | 3 | 91.2 ± 1.3 |
+| full brain, first differences only + curriculum | 4 | 89.1 ± 0.4 |
+| wiring-free random expansion (NoBrain), `dcode` / + curriculum | 5 / 5 | 88.4 ± 0.6 / 94.1 ± 0.5 |
+| MB-only circuit, `dcode` | 3 | 71.2 ± 2.6 |
+| degree-preserving whole-brain shuffle, `dcode` | 3 | 75.8 ± 1.2 |
+
+- **The full brain learns the heads and generalises OOD** with a local rule and a fixed decoder.
+- **A pre-registered connectome contribution over NoBrain is not detected** in any condition (full − NoBrain −1.6 to
+  −4.4 pp). NoBrain is an engineered computational control (random claws, global k-WTA, feed-forward), not a
+  biologically realisable circuit.
+- **The real wiring still beats degraded versions of itself**: MB-only +13.3 pp, degree-preserving shuffle +8.7 pp,
+  linear NoBrain +7.0 pp.
+- **The brain does not derive second-order information**: with first differences only, concavity fails OOD for every
+  arm. The diverse curriculum restores part of it (61.6 → 74.7), but not significantly above a linear readout on the
+  same input (68.7, p = .36).
+- The differencing itself stays in the encoder; the model's own olfactory and visual front ends cannot supply it.
+
 ### 5. Spiking validation: the rate-trained weights do not transfer
 
 The BPTT checkpoint was loaded into the Rust Shiu LIF, with all 62,261 KC→MBON weights replaced and
@@ -252,7 +280,7 @@ All experiment commands are in [docs/reproduce.md](docs/reproduce.md); the model
 | `src/tasks.rs`, `nprng.rs` | symbolic battery and calculus probes; NumPy-compatible PCG64 generator (bit-exact stimuli) |
 | `src/exp.rs`, `tables.rs`, `npy.rs`, `sets.rs`, `decoder_rng.rs`, `battery.rs`, `spiking.rs` | experiment runner, tables, `.npz` checkpoints, neuron sets, decoder RNG; Phase-1 frozen battery (`ffb battery`); spiking transfer check (`ffb spike-validate`) |
 | `tests/` | unit and integration tests, reference fixtures |
-| `results/` | Phase-1 outputs, Phase-2 run JSON and tables, parity against the reference checkpoints, reference tables |
+| `results/` | Phase-1 outputs, Phase-2 run JSON and tables, parity against the reference checkpoints, reference tables, the Calculus-I local-rule study (`calculus_local_rule/`) |
 | `lean/` | Lean 4 proofs (`lif/`: 24 theorems on LIF primitives; `p1/`: 27 theorems on P1 and the local-rule/BPTT invariants) |
 | `scripts/` | data fetch, Phase-1 script |
 | `data/sets/` | root-id lists for the sugar → MN9 check |

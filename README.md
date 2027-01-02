@@ -25,6 +25,12 @@ The repository has two Rust crates:
 - **Calculus-I graph-property probes do not generalise beyond the input.** No brain arm, plastic
   or frozen, beats a no-brain readout of the input on held-out parameter ranges or compositions.
   These are classifiers, not calculus.
+- **With a hand-engineered difference encoder, the brain learns Calculus-I heads and generalises OOD, but wiring-free
+  random expansion does as well or better.** A pre-registered study with the local `pre*da` rule and a fixed decoder
+  reaches 84.5 ± 3.5% OOD (91.2 ± 1.3% with a diverse curriculum). A wiring-free random-expansion control reaches
+  88.4 ± 0.6% (94.1 ± 0.5%): a connectome contribution is not detected. The real brain does beat MB-only, shuffled and
+  linear controls, and it does not derive second-order information on its own
+  ([results](fullbrain/results/calculus_local_rule/)).
 - **The rate-trained weights do not transfer to the spiking model.** Predictions collapse to
   constant classes; the rate → spiking reduction and the input interface are mismatched.
 - **Frozen full-brain reservoirs** (milestone, reference implementation): the central-brain readout

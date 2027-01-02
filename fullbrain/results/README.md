@@ -2,7 +2,8 @@
 
 Everything under `phase1/`, `battery/`, `phase2/`, `parity/` and `spiking/` was produced by this crate (seed 0,
 RTX A6000 for the rate model, CPU for the spiking model). `reference/` holds the outputs of the
-earlier GPU implementation of the same study, for comparison only.
+earlier GPU implementation of the same study, for comparison only. `calculus_local_rule/` is a later
+pre-registered study run with the Python/PyTorch study code on top of that GPU implementation (seeds 0–4).
 
 | directory | content |
 |---|---|
@@ -15,6 +16,7 @@ earlier GPU implementation of the same study, for comparison only.
 | `parity/` | the 12 reference checkpoints evaluated by the Rust engine on identical inputs ([README](parity/README.md)) |
 | `battery/` | Phase-1 frozen-brain symbolic battery: 4 graph variants × 10 readouts × 31 tasks, held-out combinations ([README](battery/README.md)) |
 | `spiking/` | rate-trained BPTT checkpoint evaluated in the Rust Shiu LIF (`ffb spike-validate`) |
+| `calculus_local_rule/` | pre-registered Calculus-I study: local `pre*da` rule, fixed decoder, 2–5 seeds per arm, full brain vs wiring-free NoBrain, MB-only, shuffles, encoders, curricula; run JSON, final checkpoints, tables, analyses and code ([README](calculus_local_rule/README.md)) |
 | `reference/` | reference per-split accuracies (`phase2_reference_accuracy.csv`), its search logs, its checkpoints (`ckpt/`) and a second run of the reference on two rules (`reference_repeat_runs.json`) |
 
 Run names: `final_<task>_rule_<hw|hl|cma>_s0` re-run the rules selected by the reference search;

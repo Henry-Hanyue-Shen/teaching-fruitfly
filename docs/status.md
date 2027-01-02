@@ -14,6 +14,7 @@ KC→MBON weights and a fixed Gaussian decoder. Training changes only those KC�
 | Logical/symbolic feasibility (symbolic dual-rail interface, MNIST pairs, MBON→KC loop) | complete (2026-12-30) | [feasibility_report.md](feasibility_report.md) |
 | Rust implementation of the symbolic battery, reference parity and measured reproduction | complete (v0.1.0) | [rust_implementation.md](rust_implementation.md) |
 | Rust implementation of the MNIST pair battery and the recurrent loop | not started | roadmap |
+| Full brain: Calculus-I with a local rule, fixed decoder and wiring controls (pre-registered, 2–5 seeds) | complete (2027-01-01) | [fullbrain/results/calculus_local_rule/](../fullbrain/results/calculus_local_rule/README.md) |
 
 ## Headline results (reference GPU runs, validation, 3 seeds)
 
