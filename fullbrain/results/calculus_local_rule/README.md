@@ -38,7 +38,8 @@ Everything below is a computational result about this model. Nothing here says w
 
    NoBrain is an engineered computational control (random 7-claw ALPN→KC expansion, global k-WTA sparsity, random
    KC→MBON positions, feed-forward). It is a performance reference, not a biologically realisable alternative circuit.
-3. **The connectome is not irrelevant.** The full brain beats three degraded versions of itself:
+3. **The connectome is not irrelevant.** The full brain beats two degraded versions of itself and the linear
+   control:
 
    | full brain vs | OOD Δ (pp) | p |
    |---|---:|---:|
@@ -46,13 +47,19 @@ Everything below is a computational result about this model. Nothing here says w
    | degree-preserving whole-brain shuffle | +8.7 | .003 |
    | NoBrain without the KC nonlinearity (linear) | +7.0 | .008 |
 
+   The MB-only circuit also loses APL and the other non-MB inhibition (KCs 33% active vs 4–14%), and the shuffle
+   creates duplicate edges and self-loops; neither arm was η-tuned separately, so these gaps show that intact
+   whole-brain regulation matters, not that fine-grained fly circuitry computes the task. Linear NoBrain is not a brain
+   variant: the full brain's advantage over it comes from the extrema head (+44.7 pp), and linear NoBrain is *better*
+   on concavity (89.4 vs 76.7, p = .002) and derivative sign (93.9 vs 89.4, p = .006).
+
    Neither the specific ALPN→KC partners nor which ALPNs carry which input channel matters: permuting them gives
    85.4 and 84.9 (n.s.).
 4. **Moving computation into the brain: partial.**
    - With first differences only (no d2 input), every arm fails concavity on held-out families (brain 25%, NoBrain
      20%, below chance).
    - The diverse curriculum (`dlo`) makes second-order generalisation appear in the brain: concavity OOD 61.6 → 74.7
-     (p = .006), held-out-family concavity 25 → 60. Same-family extra labels (`moreid`) do nothing, so diversity, not
+     (p = .006), held-out-family concavity 25.1 → 58.1. Same-family extra labels (`moreid`) do nothing, so diversity, not
      label count, is the lever.
    - But the brain is **not significantly better than a linear readout on the same input and curriculum** (concavity
      74.7 vs 68.7, p = .36), and NoBrain is higher still (84.2). The pre-registered claim "the brain derives
@@ -158,7 +165,7 @@ Key Welch tests (OOD, pp, left − right):
 | **H1** connectome > NoBrain on dcode | **Not detected**: full < NoBrain. It is > mb_only, shufdeg and nblin, and ≈ pnkc and dcodeP. |
 | **H2** brain derives 2nd order from d1 | **Not supported**: concavity falls for all arms (full 61.6 vs NoBrain 62.7). |
 | **H3** stability | Full-brain held-out-family accuracy is seed-unstable (SD 10.2); NoBrain is stable (1.9). The curriculum stabilises the brain (B_full_dlo OOD SD 0.4). |
-| **H4** working memory | Noiseless probes decode even from ~0 Hz residuals (mb_only still gives 68–84% at 0.001 Hz), so probe accuracy exaggerates memory. The robust finding: the **full brain sustains ~10 Hz MBON activity for ≥ 400 ms after stimulus offset, while mb_only falls to 0** within 200 ms — non-MB recurrence. In the trained brain (A_full_s3) at 400 ms, MBON probes give 68/77/77/74% vs mb_only 38/57/60/42%. KCs are silent in both ([memory/](memory/)). |
+| **H4** working memory | Noiseless probes decode even from ~0 Hz residuals (mb_only still gives 68–84% at 0.001 Hz), so probe accuracy exaggerates memory. The robust finding: the **full brain sustains ~10 Hz MBON activity for ≥ 400 ms after stimulus offset, while mb_only falls to 0** within 200 ms — non-MB recurrence. The untrained brain already does this (10.0 Hz at 400 ms), so the trace is structural, not learned; no shuffle control was probed. In the trained brain (A_full_s3) at 400 ms, MBON probes give 68/77/77/74% vs mb_only 38/57/60/42%. KCs are silent in both ([memory/](memory/)). |
 | **H5** port mismatch explains the gap | **No**: A_fullB −2.6 (n.s.), B_fullB −1.5 (p = .03). |
 | **H6** curriculum | **Yes for the brain** (+5.3 to +6.7 OOD; +13 concavity), by diversity rather than label count. NoBrain gains as much or more. Caveat registered in advance: `dlo` moves train closer to valood (nearest-neighbour distance .065 → .033), so part of the gain is coverage. |
 | **H7** local MBON homeostasis | **No gain** (81.8 ± 4.7 vs 84.5). |
@@ -198,6 +205,7 @@ All on train/val/valood only; no sealed split was used.
 - The `dlo` curriculum changes the train/valood overlap.
 - The rate model has no noise, adaptation or graded transmission.
 - The encoder does the first (and, in `dcode`, the second) spatial differencing.
+- The MB-only and shuffle arms use the brain's η (32k) without separate tuning; MB-only also lacks APL inhibition.
 - These are graph-property classifiers of a sampled curve. No derivative rules, limits or integrals are learned or
   claimed.
 - A teaching signal routed through the transposed fixed decoder is a modelling choice, not a measured fly signal.

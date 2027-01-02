@@ -172,8 +172,9 @@ Sealed-test OOD mean (family, parameter, composition) over the four heads:
 - **A pre-registered connectome contribution over NoBrain is not detected** in any condition (full − NoBrain −1.6 to
   −4.4 pp). NoBrain is an engineered computational control (random claws, global k-WTA, feed-forward), not a
   biologically realisable circuit.
-- **The real wiring still beats degraded versions of itself**: MB-only +13.3 pp, degree-preserving shuffle +8.7 pp,
-  linear NoBrain +7.0 pp.
+- **The intact brain beats degraded versions of itself**: MB-only +13.3 pp and degree-preserving shuffle +8.7 pp
+  (both also change inhibition and activity levels), and it beats linear NoBrain by +7.0 pp overall — although linear
+  NoBrain is better on the concavity head.
 - **The brain does not derive second-order information**: with first differences only, concavity fails OOD for every
   arm. The diverse curriculum restores part of it (61.6 → 74.7), but not significantly above a linear readout on the
   same input (68.7, p = .36).
