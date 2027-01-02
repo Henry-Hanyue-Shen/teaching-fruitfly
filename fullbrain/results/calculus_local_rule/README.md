@@ -53,8 +53,8 @@ Everything below is a computational result about this model. Nothing here says w
    variant: the full brain's advantage over it comes from the extrema head (+44.7 pp), and linear NoBrain is *better*
    on concavity (89.4 vs 76.7, p = .002) and derivative sign (93.9 vs 89.4, p = .006).
 
-   Neither the specific ALPN→KC partners nor which ALPNs carry which input channel matters: permuting them gives
-   85.4 and 84.9 (n.s.).
+   Permuting the specific ALPN→KC partners, or which ALPNs carry which input channel, makes no significant difference
+   (85.4 and 84.9; 3 seeds each).
 4. **Moving computation into the brain: partial.**
    - With first differences only (no d2 input), every arm fails concavity on held-out families (brain 25%, NoBrain
      20%, below chance).
@@ -74,7 +74,10 @@ Everything below is a computational result about this model. Nothing here says w
 
 ## Protocol
 
-Pre-registered in [PREREG.md](PREREG.md), with each block written before its runs.
+Pre-registered in [PREREG.md](PREREG.md), with each block written before its new runs. Two exceptions are on
+record there: `A_full` s0–2 and `A_mb` s0 were reused from an earlier sprint, and extra seeds for five thin arms were
+added after the first seeds' results were known (on n alone). `A_full` s3–4 were launched minutes before the first block
+was written and finished after it.
 
 - **Task.** Four heads on curves sampled at 33 points in [−1, 1]: derivative sign at 0, monotonicity, number of
   extrema (0/1/2+), concavity at 0. Dataset reused read-only from the Phase-2 calculus probe
@@ -167,7 +170,7 @@ Key Welch tests (OOD, pp, left − right):
 | **H3** stability | Full-brain held-out-family accuracy is seed-unstable (SD 10.2); NoBrain is stable (1.9). The curriculum stabilises the brain (B_full_dlo OOD SD 0.4). |
 | **H4** working memory | Noiseless probes decode even from ~0 Hz residuals (mb_only still gives 68–84% at 0.001 Hz), so probe accuracy exaggerates memory. The robust finding: the **full brain sustains ~10 Hz MBON activity for ≥ 400 ms after stimulus offset, while mb_only falls to 0** within 200 ms — non-MB recurrence. The untrained brain already does this (10.0 Hz at 400 ms), so the trace is structural, not learned; no shuffle control was probed. In the trained brain (A_full_s3) at 400 ms, MBON probes give 68/77/77/74% vs mb_only 38/57/60/42%. KCs are silent in both ([memory/](memory/)). |
 | **H5** port mismatch explains the gap | **No**: A_fullB −2.6 (n.s.), B_fullB −1.5 (p = .03). |
-| **H6** curriculum | **Yes for the brain** (+5.3 to +6.7 OOD; +13 concavity), by diversity rather than label count. NoBrain gains as much or more. Caveat registered in advance: `dlo` moves train closer to valood (nearest-neighbour distance .065 → .033), so part of the gain is coverage. |
+| **H6** curriculum | **Yes for the brain** (+5.3 to +6.7 OOD; +13 concavity), by diversity rather than label count. NoBrain gains about as much with dcode (+5.7) and more with d1code (+7.8; concavity +21.5 against +13.1). The difference in gains was not tested. Caveat registered in advance: `dlo` moves train closer to valood (nearest-neighbour distance .065 → .033), so part of the gain is coverage. |
 | **H7** local MBON homeostasis | **No gain** (81.8 ± 4.7 vs 84.5). |
 | Brain-derived concavity vs linear on the curriculum | **Not supported** (+6.0, p = .36). The balanced-port variant B_fullB_dlo (selected from a single-seed screen) regresses as predicted: 87.6 ± 0.6 OOD, concavity equal to the linear control (+0.2, p = .97). |
 
@@ -192,8 +195,15 @@ All on train/val/valood only; no sealed split was used.
   control decides the H2/H6 derivation claim.
 - **Sensory front ends** ([analyses/front_end.md](analyses/front_end.md)). The antennal lobe ignites all-or-none under
   ORN drive, and visual input never reaches the KCs in this rate model. The differencing must stay hand-engineered.
+- **Learning traces** ([learning_trace/](learning_trace/), a later descriptive follow-up). Recorded epoch by epoch, the
+  curriculum-trained brain (3 seeds) learns later than NoBrain (5 seeds) and has more example-level forgetting on every
+  head. Step size differs between the two, so this is not attributed to the wiring.
 - **Code audit** ([analyses/audit.md](analyses/audit.md)). Independent review of the controls before the finals. Its
-  findings are the limits listed below; the sealed-evaluation exposure it flagged (M2) was fixed before the finals.
+  findings are the limits listed below; it also flagged that the runner
+  scored (and logged) the sealed splits before training (M2). That was fixed at 04:25, after 18 finals had run: A_full
+  s3–4, A_mb s1–2, A_nobrain s0–4, A_pnkc s0, A_shufdeg s0, B_full s0–1 and
+  B_nobrain s0–4. The four reused finals came from the same older runner. The audit found no path from
+  those scores into training or selection.
 
 ## Limits
 
@@ -231,6 +241,7 @@ All on train/val/valood only; no sealed split was used.
 | `ckpt/` | learned KC→MBON weights `w`, initial weights `w0`, plastic edge indices `ek`/`em`, MBON bias and the fixed decoder of every final run (`.npz`, 92 files) |
 | `memory/` | H4 delay-period probes (full and mb_only at initialisation; trained A_full_s3) |
 | `analyses/` | connectome coverage, mechanism, d1-only search, front-end feasibility and code audit reports, with their compact data |
+| `learning_trace/` | per-epoch traces of the curriculum arms: summary, per-epoch table, observer code and schema |
 | `code/` | the study code and the command of every run ([COMMANDS.md](code/COMMANDS.md)) |
 
 ## Code and reproduction

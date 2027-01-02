@@ -151,7 +151,7 @@ classifiers of a static population code, not calculus: no derivative rules, limi
 learned. (Reference values: HL rule 67.8 / 52.4 / 42.8 / 51.2; input readout
 86.7 / 70.4 / 66.6 / 65.4.)
 
-### 4b. Calculus-I with a difference encoder: the brain learns and generalises, random wiring does better
+### 4b. Calculus-I with a difference encoder: the brain learns and generalises, random wiring does at least as well
 
 A later pre-registered study ([results/calculus_local_rule/](results/calculus_local_rule/)) trains the same
 62,261 KC→MBON magnitudes with the local `pre*da` rule and a never-trained decoder, now with a hand-engineered
@@ -175,7 +175,7 @@ Sealed-test OOD mean (family, parameter, composition) over the four heads:
 - **The intact brain beats degraded versions of itself**: MB-only +13.3 pp and degree-preserving shuffle +8.7 pp
   (both also change inhibition and activity levels), and it beats linear NoBrain by +7.0 pp overall — although linear
   NoBrain is better on the concavity head.
-- **The brain does not derive second-order information**: with first differences only, concavity fails OOD for every
+- **The claim that the brain derives second-order information is not supported**: with first differences only, concavity fails OOD for every
   arm. The diverse curriculum restores part of it (61.6 → 74.7), but not significantly above a linear readout on the
   same input (68.7, p = .36).
 - The differencing itself stays in the encoder; the model's own olfactory and visual front ends cannot supply it.

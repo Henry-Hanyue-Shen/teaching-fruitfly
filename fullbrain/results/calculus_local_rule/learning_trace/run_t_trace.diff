@@ -1,0 +1,96 @@
+--- code/run_t.py
++++ code/run_t.py (with --trace)
+@@ -26,7 +26,7 @@
+ sys.path.insert(0, "/tmp/hshen14_fruitfly_fullbrain_20261231/phase2_p1_hl/code")
+ import rules as R  # noqa: E402  (phase-2 AST-audited local-rule DSL)
+ 
+ torch.set_num_threads(3)
+ 
+ 
+@@ -50,9 +50,14 @@
+             self.b = tcore2.XBrain(a.variant, a.init, seed=a.seed)
+         self.topo0 = self.b.topology_hash()
+         self.D = enc.load(enc.MAIN4 if a.heads == "main4" else a.heads.split(","))
++        self.D_base = None
+         if a.diet != "base":
+             import diet
++            if getattr(a, "trace", False):   # TRACE: keep the pre-diet arrays for provenance (copy; diet.apply copies too)
++                self.D_base = {"curves": self.D["curves"].copy(), "Y": self.D["Y"].copy()}
+             self.D = diet.apply(self.D, a.diet)
++        if self.D_base is None:
++            self.D_base = {"curves": self.D["curves"], "Y": self.D["Y"]}
+         H = len(self.D["tasks"])
+         self.groups = parse_groups(a.qprog, a.prog, H)
+         self.progs = [enc.Program(p, seed=a.seed, cue_heads=(len(self.groups) if a.cue else 0)) for _, p in self.groups]
+@@ -119,14 +124,18 @@
+         tr = self.D["split"]["train"]; n = tr.stop - tr.start
+         rng = np.random.default_rng(a.seed); w = self.w0.clone(); hist = []
+         steps = a.epochs * math.ceil(n / a.bs); k = 0; b = self.b
++        T = getattr(self, "tracer", None)   # TRACE (observer only; None -> original code path)
++        if T is not None:
++            T.probe_eval(-1, w); T.snapshot(-1, w, self.bias)
+         for ep in range(a.epochs):
+             perm = rng.permutation(n) + tr.start; t0 = time.time(); Ls = []
++            if T is not None: T.epoch_start(ep, perm)
+             for i in range(0, n, a.bs):
+                 idx = perm[i:i + a.bs]
+                 rr = self.forward_idx(w, idx)
+                 Y = torch.tensor(self.D["Y"][idx], device="cuda")
+                 sched = 0.5 * (1 + math.cos(math.pi * k / steps)) if a.sched == "cos" else 1.0; k += 1
+-                dw = torch.zeros_like(w); db = torch.zeros_like(self.bias)
++                dw = torch.zeros_like(w); db = torch.zeros_like(self.bias); das = []
+                 for (hs, _), dec, r in zip(self.groups, self.decs, rr):
+                     da = torch.zeros_like(r["MBON"]); us = torch.zeros_like(r["MBON"]); nh = torch.zeros(len(idx), 1, device="cuda")
+                     for j, h in enumerate(hs):
+@@ -134,6 +143,7 @@
+                         us += m * dec.D[j][Y[:, h].clamp(min=0)]
+                         Ls.append(dec.loss_h(r["MBON"], Y[:, h], j))
+                     da = da / nh.clamp(min=1); us = us / nh.clamp(min=1)
++                    if T is not None: das.append(da)
+                     pre, post = r["KC"].float() / 100.0, r["MBON"] / 100.0
+                     dw += R.apply_rule(fn, w, self.w0, pre[:, b.ek], post[:, b.em], da[:, b.em], us[:, b.em])
+                     if a.p2 in ("da", "both"):
+@@ -141,9 +151,13 @@
+                     if a.p2 in ("homeo", "both"):
+                         db += a.eta_h * (a.target - r["MBON"].mean(0)) / 100.0
+                 ng = len(self.groups)   # A1-C2 fix: average (not sum) the trial groups' updates -> eta comparable across arms
++                w_old = w
+                 w = torch.clamp(w + a.eta * sched * dw / ng - a.decay * (w - self.w0), 0.0, R.WMAX)
+                 if a.p2 != "none":
+                     self.bias = torch.clamp(self.bias + sched * db / ng, -a.bmax, a.bmax)
++                if T is not None: T.batch(ep, k - 1, i, idx, Y, self.groups, self.decs, rr, das, sched, w_old, w, self.bias)
++            if T is not None:
++                T.epoch_end(ep, time.time() - t0, float(np.mean(Ls))); T.snapshot(ep, w, self.bias); T.probe_eval(ep, w); T.flush()
+             if a.eval_every <= 0 or (ep + 1) % a.eval_every != 0:
+                 if ep < a.epochs - 1:
+                     hist.append({"epoch": ep, "train_loss": float(np.mean(Ls)), "sec": round(time.time() - t0, 1)}); log(hist[-1]); continue
+@@ -197,12 +211,20 @@
+     ap.add_argument("--kc_active", type=float, default=0.14, help="NoBrain only: fraction of KCs active (APL-like)")
+     ap.add_argument("--diet", default="base", help="base | moreid | dlo (5.6 worker's diet.py)")
+     ap.add_argument("--name", required=True)
++    ap.add_argument("--trace", action="store_true", help="write the event-level teaching trace to {WS}/trace/{name}/ (observer only)")
++    ap.add_argument("--probe_sets", default="val,valood", help="--trace: no-update probe splits every epoch ('all' = enc.EVAL)")
++    ap.add_argument("--max_train", type=int, default=0, help="SMOKE ONLY: truncate the train split to its first N rows (0 = off)")
+     a = ap.parse_args()
+     os.makedirs(f"{WS}/out", exist_ok=True); os.makedirs(f"{WS}/ckpt", exist_ok=True); os.makedirs(f"{WS}/logs", exist_ok=True)
+     logf = open(f"{WS}/logs/{a.name}.jsonl", "a")
+     def log(x):
+         s = json.dumps(x); print(s, flush=True); logf.write(s + "\n"); logf.flush()
+     t0 = time.time(); E = Exp(a)
++    if a.max_train:   # smoke tests only (applied after the diet, so the same rows are seen by traced/untraced runs)
++        tr = E.D["split"]["train"]; E.D["split"]["train"] = slice(tr.start, tr.start + a.max_train)
++    if a.trace:
++        import teachtrace as TR
++        E.tracer = TR.Tracer(WS, a.name, E, a); E.tracer.start(E.D_base, E.topo0)
+     log({"args": vars(a), "topology": E.topo0, "groups": [(hs, p) for hs, p in E.groups], "G": [p.G for p in E.progs]})
+     sets = enc.EVAL if a.final else enc.SELECT
+     res = {"name": a.name, "args": vars(a), "tasks": E.D["tasks"], "topology_before": E.topo0,
+@@ -232,6 +254,8 @@
+     json.dump(res, open(f"{WS}/out/{a.name}.json", "w"), indent=1)
+     np.savez_compressed(f"{WS}/ckpt/{a.name}.npz", w=wn, w0=w0n, bias=E.bias.cpu().numpy(), ek=E.b.ek.cpu().numpy(),
+                         em=E.b.em.cpu().numpy(), **{f"pred_{k}": v for k, v in E.preds.items()}, **{f"g{g}_{k}": v for g, d in enumerate(E.decs) for k, v in d.state().items()})
++    if a.trace:
++        E.tracer.end(res)
+     log({"done": res["wall_s"], "topology_unchanged": True})
+ 
+ 
